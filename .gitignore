@@ -1,0 +1,50 @@
+# Build output
+/build/
+/out/
+/cmake-build-*/
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.dylib
+*.exe
+
+# IDE
+.idea/
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Python/tools
+__pycache__/
+*.pyc
+.venv/
+
+# Local asset inputs and generated packs
+/local_assets/
+/assets/raw/
+/assets/generated/
+/game/generated/
+/tools/work/
+
+# Original Diablo II container and source formats
+*.mpq
+*.dcc
+*.dc6
+*.dt1
+*.ds1
+*.cof
+*.d2s
+*.key
+
+# Android
+.gradle/
+local.properties
+*.apk
+*.aab
+
+# OS
+.DS_Store
+Thumbs.db

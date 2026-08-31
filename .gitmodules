@@ -1,0 +1,12 @@
+[submodule "third_party/flare-engine"]
+	path = third_party/flare-engine
+	url = https://github.com/flareteam/flare-engine.git
+	branch = master
+[submodule "third_party/flare-game"]
+	path = third_party/flare-game
+	url = https://github.com/flareteam/flare-game.git
+	branch = master
+[submodule "third_party/libd2"]
+	path = third_party/libd2
+	url = https://github.com/jaenster/libd2.git
+	branch = main

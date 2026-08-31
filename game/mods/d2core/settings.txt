@@ -1,0 +1,4 @@
+description=D2-style classes, skills, items, build systems, and UI for D2droidNew.
+game=d2droidnew
+version=0.1.0
+engine_version_min=1.15.53

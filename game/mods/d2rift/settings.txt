@@ -1,0 +1,4 @@
+description=Rift camp, themes, procedural floors, monsters, guardians, and rewards.
+game=d2droidnew
+version=0.1.0
+engine_version_min=1.15.53
