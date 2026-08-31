@@ -1,8 +1,6 @@
 # Content and asset pipeline
 
-## 1. 总原则
-
-D2 原始格式只存在于 PC 离线工具链。Android 包和 FLARE Runtime 只读取标准化内容。
+## 1. 总体管线
 
 ```text
 用户本地 D2 安装
@@ -15,93 +13,123 @@ D2 原始格式只存在于 PC 离线工具链。Android 包和 FLARE Runtime �
         ▼
  D2 Asset & Content Compiler
         │
-        ├─ Catalog JSON/INI
-        ├─ PNG atlases
-        ├─ FLARE animations
-        ├─ FLARE tileset definitions
-        ├─ Rift room templates
-        ├─ OGG audio
+        ├─ normalized catalogs
+        ├─ PNG/Sprite atlases
+        ├─ AnimationClip data
+        ├─ Unity Tile/Tilemap data
+        ├─ RoomPrefab manifests
+        ├─ Audio assets
         └─ conversion-manifest.json
+        │
+        ▼
+ Unity Editor Importers
+        │
+        ├─ ORK Class/Ability/Equipment/Combatant
+        ├─ ScriptableObject catalogs
+        ├─ SpriteAtlas
+        ├─ Animator/AnimationClip
+        ├─ Tile assets
+        ├─ RoomPrefab
+        └─ RiftTheme assets
 ```
 
 ## 2. 转换矩阵
 
-| D2 输入 | 运行时输出 | 用途 |
+| D2 输入 | Unity 输出 | 用途 |
 |---|---|---|
-| `DCC` | PNG atlas + FLARE AnimationSet | 怪物、职业、召唤物与部分特效 |
-| `DC6` | PNG/atlas | 物品图标、UI、对象和特效 |
-| `COF`/Composit | 离线扁平合成规则 | 角色/怪物分件合成 |
-| `DT1` | PNG tilesheet + FLARE tilesetdef | 秘境地面、墙体、装饰与遮挡 |
-| `DS1` | Room/Preset 模板 | 作为 Procgen 模块，不导入五幕拓扑 |
-| `TXT` | Catalog、FLARE INI、数值表 | 物品、怪物、技能、TC、Rune、Cube |
-| `TBL` | PO/语言 Catalog | 名称和说明 |
-| `WAV` | OGG | 音效和环境声 |
+| `DCC` | Sprite atlas + AnimationClip | 怪物、职业、召唤物、特效 |
+| `DC6` | Sprite/atlas | 物品图标、UI、对象、技能特效 |
+| `COF` / Composite | 预烘焙角色/怪物 Sprite set | 方向、动作与基础外观 |
+| `DT1` | SpriteAtlas + Tile assets + collision metadata | 秘境地面、墙体、装饰、遮挡 |
+| `DS1` | RoomPrefab manifest + Tilemap prefab | 秘境房间/Preset |
+| `TXT` | normalized catalog + ORK/ScriptableObject data | 物品、怪物、技能、TC、Rune、Cube |
+| `TBL` | localization catalog | 名称与说明 |
+| `WAV` | Unity AudioClip source | 音效与环境声 |
 
-## 3. 地图素材策略
+## 3. Rift Theme
 
-D2 地图素材可以迁移，但要改变使用方式：
-
-- DT1 Tile 允许保持其原始像素尺寸和逻辑 Offset；FLARE Tileset 支持单 Tile 的任意 Clip 尺寸和 Offset，Tile 基准尺寸由主题配置；
-- DS1 不直接转换为完整关卡，而是切成可验证的 `RoomTemplate`；
-- RoomTemplate 标注入口、出口、碰撞、刷怪区、事件槽、装饰槽和禁生成区；
-- FLARE Procgen 连接 RoomTemplate，并负责可达性验证；
-- 一个 Rift Theme 可以混合手工模板、DS1 Preset 与程序走廊；
-- 首个主题使用 Act I 户外、洞穴、墓穴和修道院视觉素材，但不保留 Act I 任务/路线结构。
-
-## 4. 怪物素材策略
-
-### 视觉
-
-- 转换 D2 怪物各 Mode 与 Direction；
-- 输出统一的 `stance/walk/attack/cast/hit/block/death` 动画名；
-- 记录 active frame，用于 FLARE Power/Hazard 时序；
-- 保留 palette/tint 元数据，以便普通、Champion、Elite 和召唤变体复用图集。
-
-### 行为
-
-D2 MonStats/MonAI 用于生成数值和行为标签，但运行时映射到有限 AI Archetype：
+每个主题由以下资源组成：
 
 ```text
-melee_chaser
-ranged_kiter
-raiser
-spawner
-coward
-burrower
-stationary_caster
-teleport_boss
-support
-suicide
+RiftTheme
+  ├─ TileSet
+  ├─ RoomPrefab pool
+  ├─ Corridor set
+  ├─ Monster pool
+  ├─ Elite pool
+  ├─ Guardian pool
+  ├─ Prop set
+  ├─ Ambient audio
+  └─ Lighting profile
 ```
 
-Fallen 逃跑、Shaman 复活、Mummy 复活、Nihlathak 尸爆等高辨识行为使用专用 Handler；其余不追求原版逐 RNG AI。
+首批主题覆盖 Rogue Wilderness、Crypt/Catacombs、Desert/Tomb、Arcane、Jungle/Temple、Hell、Ice/Cavern 等视觉生态。
 
-## 5. 玩家角色素材策略
+## 4. RoomPrefab
 
-### MVP
+DS1/Preset 经转换后形成 RoomPrefab 数据：
 
-- 每职业一个扁平化基础外观；
-- 支持 stance/walk/run/attack/cast/hit/block/death；
-- 武器类型可选择不同预烘焙动画组；
-- 装备只改变属性和 Tooltip，不要求身体分件同步变化。
+- entrance sockets；
+- exit sockets；
+- walkable/collision mask；
+- spawn zones；
+- event sockets；
+- prop sockets；
+- guardian arena tag；
+- nav metadata；
+- theme tags。
 
-### 后续
+`D2RiftWorldBuilder` 使用 Room Graph 将这些房间组合为 Seed 可重复的连续楼层。
 
-- 先增加武器/盾牌 Overlay；
-- 再评估身体、头盔、盔甲分件；
-- 不以完整 COF 动态合成为 Gate 依赖。
+## 5. 怪物
 
-## 6. 物品与技能素材
+D2MonsterImporter 将数据映射为：
 
-- Item code → PNG icon atlas index；
-- Unique/Set 若有专属图标则覆盖底材图标；
-- Skills/SkillDesc → 技能图标、树位置、名称和说明；
-- Missile/Overlay/DCC/DC6 → FLARE Power/Hazard/Effect 动画；
-- 缺失映射输出覆盖报告，不允许静默用空图。
+```text
+MonStats/Skill data
+  → ORK Combatant data
 
-## 7. 确定性与缓存
+DCC modes/directions
+  → Unity Sprite/AnimationClip
 
-`conversion-manifest.json` 至少记录：
+Monster archetype
+  → Prefab + Battle AI binding
+```
+
+高辨识度行为以项目组件表达，例如 Fallen Coward、Shaman Raise、Corpse Explosion、Teleport Boss、Spawner 与 Stationary Caster。
+
+## 6. 玩家角色
+
+首发角色采用每职业预烘焙基础外观：
+
+- stance；
+- walk/run；
+- attack；
+- cast；
+- hit；
+- block；
+- death；
+- weapon/shield presentation layers。
+
+职业技能、装备和数值由 ORK/D2 Runtime 管理，视觉层由 Unity Animator 管理。
+
+## 7. 内容编译
+
+Editor Importer 生成：
+
+- ORK Class；
+- ORK Ability；
+- ORK Ability Tree；
+- ORK Equipment/Item definitions；
+- ORK Combatant definitions；
+- D2 Stat Catalog；
+- D2 Cube Recipe IR；
+- RiftTheme；
+- Monster/Guardian pools。
+
+## 8. 确定性
+
+`conversion-manifest.json` 记录：
 
 ```text
 source_install_fingerprint
@@ -110,14 +138,14 @@ compiler_version
 catalog_revision
 output_file_hashes
 warnings
-unsupported_assets
+coverage
 ```
 
-相同输入和编译器版本必须产生相同 Catalog 与资源文件名。运行时通过内容 Hash 判断存档兼容和迁移需求。
+相同输入、编译器版本与配置产生稳定 Catalog ID、资源名和 Hash。
 
-## 8. 开发阶段素材策略
+## 9. 开发素材节奏
 
-- G0～G2：只用 FLARE 占位素材，先验证 Runtime 和秘境循环；
-- G3：接入一个 D2 Tileset、Fallen、一名职业、一种技能特效和一件物品图标；
-- G4 以后：按 Theme/Monster Family 批量转换；
-- 不允许为了等待全量素材而阻塞 Item、Rift、Save 或 Combat Runtime。
+- G1：Unity/ORK placeholder；
+- G2：Unity placeholder Rift Theme；
+- G3：一个 D2 Tileset、一个 RoomPrefab、Fallen、Sorceress、一个技能 FX、一个物品图标；
+- G4+：按 Theme 与 Monster Family 批量转换。

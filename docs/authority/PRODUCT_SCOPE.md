@@ -2,33 +2,35 @@
 
 ## 1. 产品一句话
 
-在 Android 上运行的离线单机 2D ARPG：以 D2 的职业、技能、装备与 BD 深度为核心，以普通秘境和大秘境替代五幕战役，使用可持续扩展的随机地图和挑战层级形成长期循环。
+Android 离线单机 2D ARPG：以 D2 七职业、技能、装备与 BD 深度为核心，以普通秘境和大秘境形成长期成长与挑战循环。
 
 ## 2. 核心体验
 
-### 战斗前
+### 营地
 
-- 在秘境营地整理技能、属性、装备、符文、Charm 与方块；
-- 选择普通秘境或已解锁的大秘境层级；
-- 选择可用的难度/层级与可选主题过滤器。
+- 技能与属性配置；
+- 装备、Rune、Gem、Charm 与 Set 管理；
+- 仓库、商店、赌博、维修与鉴定；
+- Horadric Cube；
+- 秘境方尖碑；
+- Build 训练与调整。
 
-### 战斗中
+### 普通秘境
 
-- 使用 D2 风格职业技能和装备构筑；
-- 探索由 Seed 生成的连续楼层；
-- 通过普通怪、精英与事件推进秘境进度；
-- 进度达标后击杀秘境守卫。
+- Seed 驱动的多楼层地图；
+- 普通怪、Champion、Elite、事件与 Guardian；
+- 实时掉落；
+- 角色等级、装备与钥石成长。
 
-### 战斗后
+### 大秘境
 
-- 普通秘境持续拾取装备并获得钥石；
-- 大秘境在守卫处集中结算高质量装备；
-- 返回营地鉴定、穿戴、镶嵌、合成、重投与调整 BD；
-- 解锁更高大秘境层级。
+- Rank 选择；
+- 计时挑战；
+- 进度条与 Guardian；
+- 守卫集中奖励；
+- 更高 Rank 解锁。
 
-## 3. 最终范围
-
-### 职业与技能
+## 3. 职业与技能
 
 - Amazon
 - Sorceress
@@ -38,48 +40,39 @@
 - Druid
 - Assassin
 
-保留 D2 的技能树、技能点、前置关系、等级需求、Hard Point/Effective Level、Synergy、+技能、职业技能和技能树加成等核心语义。
+技能系统包含技能点、前置关系、等级需求、Hard Point、Effective Level、Synergy、+All Skills、+Class、+Tree、+Specific、Oskill、Charges、Aura 与 Chance to Cast。
 
-### 装备与经济
+## 4. 装备与经济
 
-- D2 底材、品质、随机词缀、Rare 名称、Unique、Set；
+- D2 底材与品质；
+- low/normal/superior/magic/rare/unique/set；
 - MF、TC、NoDrop、ilvl/qlvl/alvl；
-- 无形、耐久、孔、符文、宝石、符文之语；
-- Charm、鉴定、商店、赌博、维修；
-- 赫拉迪克方块的高价值配方族；
-- 私人和共享仓库。
+- ethereal、durability、socket；
+- Rune、Gem、Runeword；
+- Charm；
+- 商店、赌博、维修、鉴定；
+- Cube 高价值配方族；
+- 私人仓库与共享仓库。
 
-### 秘境
-
-- 普通秘境；
-- 大秘境；
-- 多个视觉主题；
-- 多楼层、怪物池、精英、事件、守卫；
-- 层级解锁与可恢复 Run State。
-
-### 平台
-
-- Android arm64；
-- Windows desktop 开发版；
-- 触屏、键鼠和手柄输入映射。
-
-## 4. 明确不在范围内
-
-- 五幕剧情地图、原版任务和 NPC 剧情链；
-- D2 原版 DRLG 全量运行时；
-- 原版客户端/服务器、Battle.net、TCP/IP、局域网与 PvP；
-- `.d2s` 双向兼容；
-- D2 原版所有怪物 AI 的逐 RNG 行为；
-- 逐帧命中点、逐函数、逐 seed 全局复刻；
-- 首版 D2 多尺寸背包；
-- 首版角色全套 COF 动态组合换装；
-- 为其他游戏服务的通用引擎产品化。
-
-## 5. Fidelity 等级
+## 5. Core Build Fidelity
 
 D2droidNew 采用 **Core Build Fidelity**：
 
-- 一件装备的主要词缀、技能加成、触发、攻防特性应真实影响构筑；
-- IAS/FCR/FHR/FBR、AR/Defense、抗性/减抗、CB/DS/OW、吸血、光环、充能与 CTC 等高影响机制需要有明确语义；
-- 允许为移动端手感、FLARE 动画与秘境平衡调整具体 breakpoint、帧时长和数值；
-- Tooltip 必须与实际行为一致；未支持属性不得静默展示为已生效。
+- 装备核心属性真实参与角色、技能与战斗事务；
+- IAS/FCR/FHR/FBR 建立清晰 breakpoint 语义；
+- AR/Defense/Block 参与命中事务；
+- Resist/Pierce/Max Resist/Absorb/DR 参与伤害事务；
+- CB/DS/Critical/OW/Poison/Leech/Knockback 参与命中与持续效果；
+- +技能、Oskill、Charges、Aura 与 CTC 参与 Build；
+- Tooltip、角色面板与实际运行结果保持一致。
+
+## 6. 首发呈现
+
+- 横屏 Android；
+- 左摇杆移动；
+- 4~6 个技能按钮；
+- 交互/拾取入口；
+- Unity URP 2D 光照与特效；
+- D2 风格 Sprite、Tile、UI 与音频主题；
+- 每职业预烘焙基础外观；
+- 移动端单格库存布局。

@@ -1,6 +1,6 @@
 # Frozen decisions
 
-Freeze version: **0.1**
+Freeze version: **0.2**
 
 Effective date: **2026-08-31**
 
@@ -9,37 +9,38 @@ Effective date: **2026-08-31**
 | F-001 | 项目名 | `D2droidNew` |
 | F-002 | 目标平台 | Android 优先，Windows 为开发与验证平台 |
 | F-003 | 产品类型 | 离线单机 2D ARPG |
-| F-004 | 运行时 | FLARE Engine Fork 是唯一 Gameplay Authority |
-| F-005 | 物品算法 | libd2-item 定制 ABI v3 是 D2 掉落/词缀/品质权威 |
-| F-006 | 关卡结构 | 普通秘境 + 大秘境，不做五幕战役 |
-| F-007 | 常驻空间 | 单一秘境营地，提供传送门、仓库、商店、方块和重置功能 |
-| F-008 | 地图生成 | FLARE Procgen 负责运行时生成；不接入 D2 DRLG 作为世界权威 |
-| F-009 | D2 DS1 用途 | 只允许转换为房间/Preset 模块，不导入五幕地图拓扑 |
-| F-010 | 视觉素材 | D2 素材离线转换为 PNG/OGG/FLARE 定义；Runtime 不解析旧格式 |
-| F-011 | 怪物 | D2 视觉与数据可迁移；行为基于 FLARE AI 模板与少量特殊 Handler |
-| F-012 | 职业 | 最终七职业；首个架构验证为 Sorceress + Necromancer |
-| F-013 | BD 目标 | 支持 D2 核心构筑语义，不追求逐帧和逐 RNG 二进制一致 |
-| F-014 | 装备内容 | 普通/劣质/超强/魔法/稀有/暗金/套装、无形、孔、符文之语、Charm |
-| F-015 | 方块 | 支持实例感知的 Cube recipe family；不依赖 FLARE 固定 ItemID Craft 表达全部规则 |
-| F-016 | 背包 | 首版使用 FLARE 单格背包，不做 D2 多尺寸占格 |
-| F-017 | 角色外观 | 首版每职业扁平化基础外观；装备不要求完整 COF 分件换装 |
-| F-018 | 语言标准 | FLARE 扩展使用 C++98、无异常；Zig 通过 C ABI 接入 |
-| F-019 | Android ABI | 首个产品 ABI 仅 `arm64-v8a` |
-| F-020 | 联机 | 不做 Battle.net、原版协议、联机和 PvP |
-| F-021 | 存档 | 使用扩展后的 FLARE 存档，不兼容 `.d2s` |
-| F-022 | 秘境恢复 | RiftRunState 必须可持久化，以应对 Android 进程回收 |
-| F-023 | 普通秘境掉落 | 怪物实时掉落，守卫额外结算，并产出大秘境钥石 |
-| F-024 | 大秘境掉落 | 普通怪默认不掉装备/金币，守卫死亡后集中结算 |
-| F-025 | 平衡参数 | 机制冻结；倒计时、层数、密度、倍率等具体数值由数据配置，不属于本次冻结 |
-| F-026 | 上游策略 | 上游固定具体 Commit；升级必须独立 ADR + 回归验证 |
-| F-027 | 禁止方向 | 不以“重实现完整 D2”或“先造通用 ARPG 引擎”为开发前提 |
+| F-004 | 游戏引擎 | Unity 6 LTS |
+| F-005 | RPG Framework | ORK Framework 3 |
+| F-006 | AI 开发入口 | Codex + Unity AI Gateway/MCP |
+| F-007 | 物品算法 | libd2-item 定制 C ABI 是 D2 掉落/词缀/品质权威 |
+| F-008 | 关卡结构 | 普通秘境 + 大秘境 |
+| F-009 | 常驻空间 | 单一秘境营地，提供方尖碑、仓库、商店、赌博、维修、鉴定、方块、洗点与训练 |
+| F-010 | 世界表现 | Unity Scene、Prefab、Tilemap、URP 2D、Animator、Particle 与 Audio |
+| F-011 | RPG 状态 | ORK Combatant、Class、Status、Ability、Ability Tree、Inventory、Equipment、Status Effect、Battle AI、Save |
+| F-012 | 地图生成 | D2RiftWorldBuilder 基于 Seed、Room Graph、Unity Tilemap/Prefab 生成连续楼层 |
+| F-013 | D2 DS1 | 转换为可拼接 RoomPrefab/Preset |
+| F-014 | D2 DT1 | 转换为 Unity Tile/Atlas 与碰撞元数据 |
+| F-015 | 怪物 | D2 视觉与数值映射到 ORK Combatant、Unity Prefab 与项目 AI Archetype |
+| F-016 | 职业 | 最终七职业，首批 Sorceress + Necromancer |
+| F-017 | BD 目标 | D2 核心构筑语义与移动端战斗表现 |
+| F-018 | 装备内容 | low/normal/superior/magic/rare/unique/set、ethereal、socket、runeword、Charm |
+| F-019 | 方块 | D2CubeService 使用 ItemSelector + Operation IR 执行配方事务 |
+| F-020 | 背包 | 首版采用移动端单格库存布局，装备实例保留 D2 尺寸元数据 |
+| F-021 | 角色外观 | 首版每职业预烘焙基础外观，武器/盾牌支持分层表现 |
+| F-022 | Native 边界 | libd2 通过稳定 C ABI 接入 Unity Native Plugin |
+| F-023 | Android ABI | `arm64-v8a` |
+| F-024 | 存档 | ORK Save + D2 项目扩展数据共同保存角色、物品与 RiftRunState |
+| F-025 | 秘境恢复 | RiftRunState 支持 Android 生命周期恢复 |
+| F-026 | 普通秘境掉落 | 怪物实时掉落，守卫额外结算并产出大秘境钥石 |
+| F-027 | 大秘境掉落 | 守卫集中结算装备与层级结果 |
+| F-028 | 平衡参数 | 机制固定，层数、密度、倍率、时间与奖励由数据配置 |
+| F-029 | 内容生产 | Editor Importer 批量生成 ORK/Unity 数据资产 |
+| F-030 | AI 验证 | Compile + EditMode + PlayMode + Validators + Android Build 构成 Codex 开发 Gate |
+| F-031 | 依赖锁定 | Unity Editor、ORK package、Unity MCP、libd2 均记录版本或 Hash |
 
-## 变更规则
+## 变更流程
 
-冻结项只能通过以下流程变更：
-
-1. 新增 ADR，陈述问题、替代方案、迁移代价和回滚方案；
-2. 明确指出受影响的 F-ID；
-3. 更新相关合同与 Delivery Gate；
-4. 单独提交 `docs: revise freeze ...`；
-5. 普通业务提交不得夹带冻结变更。
+1. 新增 ADR；
+2. 标注受影响 F-ID；
+3. 更新 Authority 文档、Contract 与 Delivery Gate；
+4. 使用独立设计提交进入 `main`。

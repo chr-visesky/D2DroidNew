@@ -1,22 +1,48 @@
-# Upstream pins
+# Technology locks
 
-Pins captured on 2026-08-31.
+Freeze v0.2 captured on 2026-08-31.
 
-| Component | Branch | Commit | Commit date | License/role |
-|---|---|---|---|---|
-| `flareteam/flare-engine` | `master` | `620a9e026ab159c5c209f441e49306b2e50b3c7a` | 2026-08-24 | GPL-3.0-or-later; sole runtime |
-| `flareteam/flare-game` | `master` | `af6eee6d339ac98011864bfe89da837fe7769c28` | 2026-08-08 | game shell, fantasycore, regression content |
-| `jaenster/libd2` | `main` | `ac4d735e57fcab6a3c356f810bb256da95a93716` | 2026-08-26 | MIT clean-room source; item/data donor |
+| Component | Lock mechanism | Role |
+|---|---|---|
+| Unity 6 LTS | `ProjectSettings/ProjectVersion.txt` | Engine, URP, Editor, Android build |
+| ORK Framework 3 | package version + source + SHA-256 manifest | RPG framework |
+| Unity AI Gateway/MCP | Unity package manifest + package lock | Codex ↔ Unity Editor bridge |
+| `jaenster/libd2` | Git commit `ac4d735e57fcab6a3c356f810bb256da95a93716` | D2 item/data algorithms |
+| D2 content compiler | Git commit + catalog revision | normalized game data |
+| D2 asset converter | Git commit + conversion manifest | runtime visual/audio assets |
 
-## Update policy
+## Lock files
 
-1. Never track a moving branch in product builds.
-2. Update one upstream at a time.
-3. Create an ADR stating required features and expected conflicts.
-4. Run domain, ABI, save round-trip, asset, Windows and Android smoke suites.
-5. Record the new Commit and content/catalog revision.
-6. Keep a rollback tag until the next product Gate is accepted.
+```text
+ProjectSettings/ProjectVersion.txt
+Packages/manifest.json
+Packages/packages-lock.json
+Packages/ork-package.lock.json
+Native/libd2/upstream.lock.json
+Content/catalog-revision.json
+Assets/D2droidNew/Generated/conversion-manifest.json
+```
 
-## Fork policy
+## Upgrade flow
 
-The project may eventually replace the public submodule URL with an owned fork. The pin remains the source-of-truth even after that change. Patches to libd2-item ABI v3 and FLARE runtime extensions should live in owned fork branches, not as untracked local modifications.
+1. 创建升级 ADR；
+2. 更新单一依赖版本；
+3. 执行 Compile、EditMode、PlayMode、Content Validation、Native Golden、Android Build；
+4. 记录新版本、Hash 与 catalog revision；
+5. 建立升级标签。
+
+## ORK package manifest
+
+`Packages/ork-package.lock.json` 记录：
+
+```json
+{
+  "name": "ORK Framework 3",
+  "version": "<imported-version>",
+  "source": "local-unitypackage",
+  "sha256": "<package-sha256>",
+  "imported_at": "<timestamp>"
+}
+```
+
+实际导入后以该文件作为 ORK 版本权威。

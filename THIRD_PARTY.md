@@ -1,27 +1,33 @@
 # Third-party components
 
-## FLARE Engine
+## Unity 6 LTS
 
-- Repository: `flareteam/flare-engine`
-- Pin: `620a9e026ab159c5c209f441e49306b2e50b3c7a`
-- License: GPL-3.0-or-later
-- Role: sole ARPG runtime and Android/SDL shell
+- Role: game engine, Editor, URP, Android build pipeline and platform runtime.
+- Version authority: `ProjectSettings/ProjectVersion.txt`.
+- Terms: Unity software terms associated with the installed Editor and runtime.
 
-## FLARE Game
+## ORK Framework 3
 
-- Repository: `flareteam/flare-game`
-- Pin: `af6eee6d339ac98011864bfe89da837fe7769c28`
-- Code/data role: `fantasycore`, reference game shell, regression content
-- Upstream art/data license: CC-BY-SA 3.0-or-later as declared upstream
+- Role: RPG domain framework for Combatant, Class, Status, Ability, Ability Tree, Inventory, Equipment, Status Effect, Battle AI, Save and RPG UI.
+- Version authority: `Packages/ork-package.lock.json`.
+- License authority: project-held ORK license/seat records associated with the package used for production.
+
+## Unity AI Gateway / MCP
+
+- Role: Codex connection to Unity Editor context and Editor actions.
+- Version authority: Unity package manifest and package lock.
 
 ## libd2
 
 - Repository: `jaenster/libd2`
 - Pin: `ac4d735e57fcab6a3c356f810bb256da95a93716`
 - Clean-room source license: MIT
-- Role: `d2-item`, selected `d2-data` and C ABI
-- Note: upstream explicitly separates clean-room source from small derived fixtures/blobs. Packaging must make that distinction explicit.
+- Role: `d2-item`, selected `d2-data`, deterministic item algorithms and C ABI source.
 
-## Game assets
+## D2 source installation
 
-This bootstrap repository contains no Diablo II game archives or converted runtime asset pack. The asset compiler is designed to read a locally supplied installation and generate a local runtime pack.
+D2 source data and visual/audio assets enter the project through the local content/asset conversion pipeline. Generated runtime packs carry source fingerprint, compiler revision and output hashes in `conversion-manifest.json`.
+
+## Project source
+
+Project-owned source is governed by the repository root `LICENSE`. A dedicated licensing ADR can revise the project-source license as the Unity migration reaches product implementation.

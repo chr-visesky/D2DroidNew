@@ -1,42 +1,38 @@
-# D2droidNew Freeze v0.1
+# D2droidNew Freeze v0.2
 
 冻结日期：2026-08-31
 
-本文件是仓库根目录的冻结摘要。细节以 `docs/authority/` 为准。
+## 产品定义
 
-## 冻结产品定义
+D2droidNew 是 Android 优先、Windows 开发验证的离线单机 2D ARPG。玩法核心由 D2 七职业、技能树、装备、词缀、暗金、套装、符文之语、方块与 BD 构筑组成，长期循环采用普通秘境和大秘境。
 
-D2droidNew 是 Android 优先、Windows 开发验证的离线单机 2D ARPG。产品使用 D2 风格职业、技能、装备与 BD 系统，但关卡采用普通秘境和大秘境循环，不包含五幕战役。
+## 技术定义
 
-## 冻结技术定义
+- 游戏引擎：**Unity 6 LTS**。
+- RPG Framework：**ORK Framework 3**。
+- AI 开发入口：**Codex + Unity AI Gateway/MCP**。
+- D2 物品算法：**libd2-item 定制 C ABI**。
+- 渲染：Unity URP 2D、Sprite、Tilemap、Animator、Particle、Shader、2D Light。
+- Android：Unity Android Build Pipeline，首发 ABI `arm64-v8a`。
+- 数据生产：D2 Content Importer 将 Skills、MonStats、Item 数据编译为 Unity/ORK 可加载资产。
+- 素材生产：DCC/DC6/DT1/DS1/COF/TBL/WAV 经 PC 工具链转换为 Unity Sprite、Tile、Prefab、AnimationClip、Audio 与 Catalog。
 
-- 唯一 Gameplay Runtime：FLARE Engine Fork。
-- 游戏壳：FLARE `fantasycore`，Empyrean Campaign 仅作参考和回归样例。
-- D2 物品生成：libd2-item 定制 ABI v3。
-- C++ 扩展标准：C++98；不开异常；不使用 `auto`、lambda、范围 for、智能指针等 C++11+ 语法。
-- 跨语言边界：稳定 C ABI；Zig 不进入每帧移动、渲染、AI 与攻击循环。
-- Android：SDL2 + NDK，首发 ABI 为 `arm64-v8a`。
-- 运行时资产：PNG/OGG/FLARE INI；DCC/DC6/DT1/DS1/COF/MPQ 仅允许在 PC 工具链中出现。
+## 运行时权威
 
-## 冻结玩法定义
+- Unity 持有 Scene、GameObject、渲染、动画、输入、物理/导航、音频与平台生命周期。
+- ORK3 持有 Combatant、Class、Status、Ability、Ability Tree、Inventory、Equipment、Status Effect、Battle AI、Save 与 RPG UI。
+- libd2-item 持有 D2 掉落与物品随机算法。
+- D2droid Runtime 持有 Rift、D2 Combat Transaction、Socket/Runeword 生命周期、Cube 与项目专属规则。
 
-- 营地是唯一常驻非战斗空间。
-- 普通秘境承担练级、常规掉落和钥石来源。
-- 大秘境承担计时挑战、层级推进和集中结算。
-- 秘境由 `Run Seed + Mode + Rank + Theme` 唯一决定。
-- 秘境进度由怪物权重累计，达到目标后生成守卫。
-- 大秘境普通怪默认不掉装备和金币，奖励在守卫死亡后结算。
-- Android 可能随时杀进程，因此秘境状态必须可恢复。
+## 开发权威
 
-## 冻结内容边界
+Codex 通过 Unity MCP 操作 Editor，通过 C# Editor Tool 批量生成 ORK 数据，通过 Unity Batchmode 与 Test Framework 形成编译、验证、PlayMode、Android Build 闭环。
 
-- 七职业与 D2 核心 BD 是最终范围。
-- 首个架构验证职业：Sorceress 与 Necromancer。
-- 首个素材主题：Act I 户外/地牢视觉主题，但不是 Act I 战役。
-- 怪物视觉可使用 D2 转换素材，行为使用 FLARE AI 模板与少量特殊 Handler。
-- 地图使用 FLARE Procgen；D2 DS1 仅可转换为房间/Preset 模块，不接管世界生成。
-- 首版装备改变数值，不要求完整改变角色身体分件外观。
+## 玩法定义
 
-## 冻结非目标
-
-见 `docs/authority/PRODUCT_SCOPE.md`。任何把项目重新带向“重实现完整 D2”或“先造通用 ARPG 引擎”的提案默认拒绝，除非走冻结变更流程。
+- 秘境营地是常驻中心。
+- 普通秘境承担升级、常规掉落和钥石产出。
+- 大秘境承担计时挑战、层级推进和集中奖励。
+- RiftRunState 记录 Seed、Mode、Rank、Theme、Floor、Progress、Timer、Deaths 与结算状态。
+- Sorceress 与 Necromancer 作为首批架构闭环职业。
+- 七职业作为完整内容范围。
