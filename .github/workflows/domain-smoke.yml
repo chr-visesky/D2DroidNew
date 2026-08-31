@@ -1,0 +1,17 @@
+name: domain-smoke
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  cpp98-domain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DD2DROID_BUILD_FLARE_INTEGRATION=OFF
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
