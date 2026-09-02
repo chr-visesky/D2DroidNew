@@ -1,38 +1,39 @@
 # MVP roadmap
 
-## Phase A — Prove the shell
+## Phase A — Prove the product and native shells
 
-- G0 repository/domain smoke;
-- G1 FLARE Windows + Android boot;
-- G2 placeholder Standard Rift loop.
+- close G1 Unity/ORK/MCP bootstrap evidence;
+- G1.5-P1 project-local Native toolchain and Windows managed-host probe;
+- G1.5-P2 Unity Editor Native probe;
+- keep every Native capability below its real evidence state.
 
-## Phase B — Prove content conversion
+## Phase B — Prove a playable Rift shell
 
-- One Act I visual Theme;
-- One DS1 RoomTemplate;
-- Fallen family;
-- Sorceress visual + projectile;
-- deterministic asset manifest.
+- camp and obelisk;
+- deterministic Room Graph with Synty/Dungeon Architect adapter;
+- progress, guardian, reward cache and save/resume;
+- no guessed D2 formula is promoted to production to make the shell appear complete.
 
-## Phase C — Prove D2 loot
+## Phase C — Prove one cross-platform D2 rule slice
 
-- libd2-item ABI v3;
-- TC/MF drop;
-- dynamic ItemInstance;
-- Tooltip/equip/save;
-- Unique/Set/socket/ethereal.
+- Android arm64 Native/IL2CPP probe;
+- Item ABI v3 capacity/error contract;
+- one real materialized item, Fireball calculation and one attack result;
+- Windows/Android semantic digest and replay match.
 
-## Phase D — Prove D2 build depth
+## Phase D — Prove item lifecycle and build depth
 
-- Socket/Runeword/Cube;
-- core Stat coverage;
+- TC/MF drop, Tooltip/equip/save;
+- Unique/Set/socket/ethereal;
+- Socket/Runeword/Cube transaction;
+- capability/stat coverage validators;
 - Sorceress and Necromancer build validation.
 
 ## Phase E — Prove the product loop
 
 - complete Standard Rift;
 - complete Greater Rift;
-- Android touch/product lifecycle.
+- Android touch, lifecycle, performance and memory gates.
 
 ## Phase F — Expand breadth
 
@@ -41,4 +42,4 @@
 - Unique/Set/Runeword/Cube breadth;
 - difficulty and reward tuning.
 
-The sequence is dependency-driven. Content breadth may proceed in parallel only after its underlying Gate contracts are stable.
+Content breadth may proceed only when its underlying capability contracts and evidence gates are stable.

@@ -1,0 +1,8 @@
+{
+  "name": "Unity CLI",
+  "version": "1.0.0-beta.6",
+  "platform": "windows-x64",
+  "source": "https://public-cdn.cloud.unity3d.com/hub/prod/cli/1.0.0-beta.6/unity-windows-x64.msix",
+  "sha256": "ee7292bed6b25edf5a3e06b2f94a97a4d1c56b6fd2dc31815c8a58f88cb9c33d",
+  "role": "Unity Editor automation, Pipeline, MCP, tests and build orchestration"
+}

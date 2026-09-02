@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "layoutId": "g2-rogue-encampment-v1",
+  "sourceImage": "docs/art/g2-rogue-encampment-master-concept-v1.png",
+  "sourceImageSize": {
+    "width": 1672,
+    "height": 941
+  },
+  "coordinateSystem": {
+    "type": "normalized-xz",
+    "xRange": [-1.0, 1.0],
+    "zRange": [-1.0, 1.0],
+    "imageTopIsPositiveZ": true,
+    "worldWidthMeters": 70.0,
+    "worldDepthMeters": 57.0
+  },
+  "fixedCamera": {
+    "pitchDegrees": 45.0,
+    "yawDegrees": 0.0,
+    "fieldOfView": 34.0,
+    "followDistanceMeters": 22.0,
+    "overviewDistanceMeters": 86.0,
+    "overviewTargetZOffsetMeters": -3.0,
+    "projection": "perspective",
+    "runtimeOwner": "Cinemachine"
+  },
+  "generatorOwnership": {
+    "terrainAndBiome": "Gaia",
+    "roadsFencesStructuresAndDressing": "GeNa",
+    "riftInterior": "DungeonArchitect",
+    "gameplayBindings": "ORK3",
+    "directPrefabPlacement": false
+  },
+  "generationPolicy": {
+    "hubMode": "editor-generated-fixed",
+    "hubSeed": 22051998,
+    "regenerateHubAtRuntime": false,
+    "riftMode": "runtime-random-seeded",
+    "persistRiftSeedFloorAndProgress": true
+  },
+  "anchors": [
+    {
+      "id": "campfire",
+      "role": "CentralFire",
+      "position": [0.02, -0.03],
+      "radius": 0.12,
+      "generator": "GeNaAnchorSpawner",
+      "presetRole": "CentralFire"
+    },
+    {
+      "id": "campfire-fx",
+      "role": "CentralFireVisual",
+      "position": [0.02, -0.03],
+      "radius": 0.02,
+      "generator": "GeNaAnchorSpawner",
+      "presetRole": "CentralFireFx"
+    },
+    {
+      "id": "rift-obelisk",
+      "role": "RiftObelisk",
+      "position": [0.11, 0.67],
+      "radius": 0.10,
+      "generator": "GeNaAnchorSpawner",
+      "presetRole": "RiftLandmark"
+    },
+    {
+      "id": "main-gate",
+      "role": "HubEntrance",
+      "position": [0.01, -0.88],
+      "radius": 0.10,
+      "generator": "GeNaAnchorSpawner",
+      "presetRole": "HubGate"
+    },
+    {
+      "id": "entrance-view",
+      "role": "GameplayCameraSample",
+      "position": [0.01, -0.70],
+      "radius": 0.03,
+      "generator": "SemanticAnchorOnly",
+      "presetRole": "SemanticOnly"
+    },
+    {
+      "id": "forge-approach",
+      "role": "GameplayCameraSample",
+      "position": [0.20, 0.05],
+      "radius": 0.03,
+      "generator": "SemanticAnchorOnly",
+      "presetRole": "SemanticOnly"
+    }
+  ],
+  "zones": [
+    {
+      "id": "central-plaza",
+      "role": "CentralCampfirePlaza",
+      "center": [0.02, -0.03],
+      "size": [0.27, 0.23],
+      "rotationDegrees": 0.0,
+      "generator": "GeNaAreaSpawner",
+      "presetRoles": ["CampLighting"],
+      "dressingPasses": 1,
+      "minimumObjects": 12,
+      "maximumObjects": 38,
+      "routeClearanceMeters": 2.2
+    },
+    {
+      "id": "shrine-quarter",
+      "role": "ShrineRiftLandmark",
+      "center": [0.11, 0.67],
+      "size": [0.24, 0.18],
+      "rotationDegrees": 0.0,
+      "generator": "GeNaAreaSpawner",
+      "presetRoles": ["ShrineProps", "CampLighting"],
+      "dressingPasses": 3,
+      "minimumObjects": 20,
+      "maximumObjects": 52,
+      "routeClearanceMeters": 1.8
+    },
+    {
+      "id": "tent-quarter",
+      "role": "TentsHealerLeader",
+      "center": [-0.21, 0.20],
+      "size": [0.23, 0.22],
+      "rotationDegrees": -8.0,
+      "generator": "GeNaAreaSpawner",
+      "presetRoles": ["LeaderTent", "TentCluster", "CampProps", "CampLighting"],
+      "dressingPasses": 2,
+      "minimumObjects": 26,
+      "maximumObjects": 72,
+      "routeClearanceMeters": 2.0,
+      "largeAssetRouteClearanceMeters": 4.3
+    },
+    {
+      "id": "forge-quarter",
+      "role": "BlacksmithEquipment",
+      "center": [0.34, 0.31],
+      "size": [0.28, 0.30],
+      "rotationDegrees": 10.0,
+      "generator": "GeNaAreaSpawner",
+      "presetRoles": ["Blacksmith", "ForgeProps", "CampLighting"],
+      "dressingPasses": 2,
+      "minimumObjects": 26,
+      "maximumObjects": 76,
+      "routeClearanceMeters": 2.5
+    },
+    {
+      "id": "trader-quarter",
+      "role": "TraderStashWagon",
+      "center": [-0.13, -0.29],
+      "size": [0.21, 0.20],
+      "rotationDegrees": 8.0,
+      "generator": "GeNaAreaSpawner",
+      "presetRoles": ["TraderCamp", "MarketProps", "CampLighting"],
+      "dressingPasses": 3,
+      "minimumObjects": 18,
+      "maximumObjects": 68,
+      "routeClearanceMeters": 2.0,
+      "largeAssetRouteClearanceMeters": 3.2
+    },
+    {
+      "id": "guard-quarter",
+      "role": "GateGuardPost",
+      "center": [0.27, -0.38],
+      "size": [0.22, 0.24],
+      "rotationDegrees": -10.0,
+      "generator": "GeNaAreaSpawner",
+      "presetRoles": ["GateGuard", "DefenseProps", "CampLighting"],
+      "dressingPasses": 2,
+      "minimumObjects": 18,
+      "maximumObjects": 62,
+      "routeClearanceMeters": 2.0
+    }
+  ],
+  "splines": [
+    {
+      "id": "main-road",
+      "role": "Road",
+      "closed": false,
+      "generator": "GeNaRoadExtension",
+      "profile": "G2_GeNa_Hub_Dirt_Road_Profile",
+      "widthMeters": 2.65,
+      "points": [{"x": 0.01, "z": -0.92}, {"x": -0.05, "z": -0.75}, {"x": -0.07, "z": -0.57}, {"x": -0.03, "z": -0.34}, {"x": 0.02, "z": -0.16}]
+    },
+    {
+      "id": "central-plaza-ring",
+      "role": "Road",
+      "closed": true,
+      "generator": "GeNaRoadExtension",
+      "profile": "G2_GeNa_Hub_Dirt_Road_Profile",
+      "widthMeters": 1.7,
+      "points": [{"x": 0.02, "z": -0.16}, {"x": 0.10, "z": -0.12}, {"x": 0.14, "z": -0.03}, {"x": 0.11, "z": 0.08}, {"x": 0.02, "z": 0.12}, {"x": -0.07, "z": 0.08}, {"x": -0.10, "z": -0.03}, {"x": -0.07, "z": -0.12}]
+    },
+    {
+      "id": "shrine-path",
+      "role": "Footpath",
+      "closed": false,
+      "generator": "GeNaRoadExtension",
+      "profile": "G2_GeNa_Hub_Dirt_Road_Profile",
+      "widthMeters": 1.25,
+      "points": [{"x": 0.02, "z": 0.12}, {"x": 0.01, "z": 0.25}, {"x": 0.04, "z": 0.43}, {"x": 0.10, "z": 0.62}]
+    },
+    {
+      "id": "west-footpath",
+      "role": "Footpath",
+      "closed": false,
+      "generator": "GeNaRoadExtension",
+      "profile": "G2_GeNa_Hub_Dirt_Road_Profile",
+      "widthMeters": 1.25,
+      "points": [{"x": -0.07, "z": 0.08}, {"x": -0.12, "z": 0.13}, {"x": -0.17, "z": 0.18}, {"x": -0.21, "z": 0.20}]
+    },
+    {
+      "id": "trader-footpath",
+      "role": "Footpath",
+      "closed": false,
+      "generator": "GeNaRoadExtension",
+      "profile": "G2_GeNa_Hub_Dirt_Road_Profile",
+      "widthMeters": 1.3,
+      "points": [{"x": -0.07, "z": -0.12}, {"x": -0.09, "z": -0.17}, {"x": -0.11, "z": -0.23}, {"x": -0.13, "z": -0.29}]
+    },
+    {
+      "id": "forge-footpath",
+      "role": "Footpath",
+      "closed": false,
+      "generator": "GeNaRoadExtension",
+      "profile": "G2_GeNa_Hub_Dirt_Road_Profile",
+      "widthMeters": 1.4,
+      "points": [{"x": 0.11, "z": 0.08}, {"x": 0.17, "z": 0.10}, {"x": 0.26, "z": 0.19}, {"x": 0.34, "z": 0.31}]
+    },
+    {
+      "id": "guard-footpath",
+      "role": "Footpath",
+      "closed": false,
+      "generator": "GeNaRoadExtension",
+      "profile": "G2_GeNa_Hub_Dirt_Road_Profile",
+      "widthMeters": 1.25,
+      "points": [{"x": 0.10, "z": -0.12}, {"x": 0.15, "z": -0.19}, {"x": 0.21, "z": -0.29}, {"x": 0.27, "z": -0.38}]
+    },
+    {
+      "id": "central-plaza-dressing-ring",
+      "role": "PlazaDressingArc",
+      "closed": true,
+      "generator": "GeNaSpawnerExtension",
+      "presetRole": "CentralPlazaProps",
+      "points": [{"x": 0.02, "z": -0.10}, {"x": 0.06, "z": -0.08}, {"x": 0.08, "z": -0.03}, {"x": 0.06, "z": 0.03}, {"x": 0.02, "z": 0.05}, {"x": -0.02, "z": 0.03}, {"x": -0.04, "z": -0.03}, {"x": -0.02, "z": -0.08}]
+    },
+    {
+      "id": "palisade-west",
+      "role": "Fence",
+      "closed": false,
+      "generator": "GeNaSpawnerExtension",
+      "presetRole": "Palisade",
+      "points": [{"x": -0.16, "z": -0.88}, {"x": -0.39, "z": -0.83}, {"x": -0.69, "z": -0.60}, {"x": -0.78, "z": -0.18}, {"x": -0.75, "z": 0.31}, {"x": -0.53, "z": 0.67}, {"x": -0.17, "z": 0.81}, {"x": 0.08, "z": 0.83}]
+    },
+    {
+      "id": "palisade-east",
+      "role": "Fence",
+      "closed": false,
+      "generator": "GeNaSpawnerExtension",
+      "presetRole": "Palisade",
+      "points": [{"x": 0.08, "z": 0.83}, {"x": 0.42, "z": 0.75}, {"x": 0.69, "z": 0.51}, {"x": 0.79, "z": 0.11}, {"x": 0.74, "z": -0.39}, {"x": 0.53, "z": -0.69}, {"x": 0.32, "z": -0.83}, {"x": 0.16, "z": -0.88}]
+    }
+  ],
+  "gaiaMasks": [
+    {
+      "id": "camp-clearing",
+      "role": "BiomeExclusion",
+      "shape": "ellipse",
+      "center": [0.0, -0.02],
+      "size": [1.48, 1.58],
+      "excludes": ["Trees", "LargeRocks", "DenseGrass"]
+    },
+    {
+      "id": "woodland-fringe",
+      "role": "BiomeFill",
+      "shape": "inverse-of-camp-clearing",
+      "fills": ["Trees", "Bushes", "Rocks", "Grass", "Flowers"]
+    }
+  ]
+}

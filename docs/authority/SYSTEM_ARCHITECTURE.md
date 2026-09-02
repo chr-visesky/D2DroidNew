@@ -7,25 +7,26 @@ Layer 6  AI Development Control
          Codex / Unity AI Gateway / MCP / Git / Test / Build
 
 Layer 5  Unity Product Runtime
-         Scene / GameObject / URP 2D / Tilemap / Animator / Particle
+         Scene / GameObject / URP 3D / Mesh / Prefab / Animator / VFX
          Input / Audio / Physics / Navigation / Android lifecycle
+         Dungeon Architect / FEEL / DOTween Pro / Cinemachine / Addressables
 
 Layer 4  ORK RPG Runtime
-         Combatant / Class / Status / Formula / Ability / Ability Tree
+         Combatant lifecycle / Class / Status mirror / Ability / Ability Tree
          Inventory / Equipment / Status Effect / Battle AI / Save / UI
 
 Layer 3  D2droid Runtime
-         Rift / Item Bridge / Stat Bridge / Combat Transaction
-         Skill Semantics / Socket / Runeword / Cube / Tooltip
+         Rift / Native Adapters / Rule Transaction / State Commit
+         Item lifecycle / Socket / Runeword / Cube / Tooltip / Presentation events
 
-Layer 2  libd2-item Native Plugin
-         TC / MF / quality / affix / unique / set / socket / rune / runeword
+Layer 2  Evidence-gated D2 Native Rules Kernel
+         accepted item / build / skill-calc / combat capabilities only
 
 Layer 1  Compiled Content
-         ORK data / ScriptableObject catalogs / Rift themes / Prefabs / Sprites
+         ORK data / ScriptableObject catalogs / Rift themes / Synty Prefabs / Materials
 
 Layer 0  Offline Toolchain
-         TXT/TBL/DCC/DC6/DT1/DS1/COF/WAV → Unity/ORK runtime assets
+         Synty package merge + D2 TXT/TBL/UI/Icon/Audio → Unity/ORK runtime assets
 ```
 
 ## 2. Authority
@@ -34,17 +35,19 @@ Layer 0  Offline Toolchain
 
 Unity 持有场景对象生命周期、视觉表现、动画、碰撞、导航、输入、音频、资源加载、Android 前后台状态与产品构建。
 
+Dungeon Architect 通过 D2RiftWorldBuilder Adapter 生成候选布局与放置标记；Rift seed、规则、进度和恢复状态仍由 D2droid Runtime 持有。FEEL 和 DOTween Pro 只执行反馈与表现动画，不得写入伤害、掉落、技能冷却或存档权威状态。
+
 ### ORK Framework 3
 
-ORK 持有 RPG Domain：Combatant、职业、属性、公式、技能、技能树、库存、装备、状态效果、Battle AI、商店、存档与 RPG UI。
+ORK 持有 RPG 宿主能力：Combatant 生命周期、职业/技能定义宿主、库存、装备容器、状态效果生命周期、Battle AI 编排、商店、存档与 RPG UI。ORK 可以保存和显示 Native 计算结果，但不得重复实现已由 Native 接管的 D2 公式。
 
-### libd2-item
+### D2 Native Rules Kernel
 
-libd2-item 持有 D2 物品随机算法：Treasure Class、NoDrop、MF、品质、Affix、Unique、Set、Socket、Rune/Gem 与 Runeword property roll。
+Native Kernel 从锁定的 libd2 源码分阶段接入。只有 `NATIVE_RULES_KERNEL.md` 台账中达到对应 Gate 的能力才拥有规则权威；其余源码只能作为候选实现或参考。当前 `item.drop.identity.v2` 仅达到 Windows `HOST_TESTED`，不能据此宣称 Unity、Android、Stat Atom、技能或战斗已经完成。
 
 ### D2droid Runtime
 
-D2droid Runtime 承载 D2 专属语义与秘境产品逻辑，并通过 ORK Extension/Bridge 写入角色、装备和技能状态。
+D2droid Runtime 承载秘境产品逻辑、规则事务、Unity/ORK/Native Adapter 与状态提交。它不复制 Native 已接管的公式，也不将未验证的猜测规则用于发布内容。
 
 ## 3. 核心组件
 
@@ -79,20 +82,22 @@ D2droid Runtime 承载 D2 专属语义与秘境产品逻辑，并通过 ORK Exte
 
 ### D2StatBridge
 
-- 聚合 ORK Status、装备、Charm、Aura、Set、Runeword 与临时效果；
-- 生成 D2CombatSnapshot；
-- 管理 IAS/FCR/FHR/FBR、AR、Defense、Resist、Pierce、CB、DS、OW、Leech 等构筑语义。
+- 从 ORK/D2ItemPayload 收集装备、Charm、Set、Runeword、技能与临时效果输入；
+- 编组 `D2BuildSnapshot`、`D2CombatState` 与调用缓冲区；
+- 调用达到 Gate 的 Native 聚合能力，并将结果镜像到 ORK Status/UI；
+- 不在 C# 中维护第二套 IAS/FCR/FHR/FBR、AR、Defense、Resist 或战斗特性公式。
 
 ### D2CombatTransaction
 
-- 组织命中、格挡、伤害类型、抗性、减抗、吸收、CB、DS、OW、Poison、Leech 与 Proc 事件；
-- 将最终结果提交给 ORK Combatant/Status；
+- 组织 `D2BuildSnapshot + D2CombatState + D2AttackContext`；
+- 调用已通过 Gate 的 Native 命中/伤害能力；
+- 将结果作为单次事务提交给 ORK Combatant/Status；
 - 将动画与特效事件提交给 Unity Presentation。
 
 ### D2SkillBridge
 
 - Skills/SkillDesc 经 Editor Importer 生成 ORK Ability 与 Ability Tree；
-- 维护 Hard Level、Effective Level、Synergy、+Class/+Tree/+Specific、Oskill 与 Charges；
+- 采集 Hard Level、Effective Level、Synergy、+Class/+Tree/+Specific、Oskill 与 Charges 输入，计算权威随能力台账逐项迁入 Native；
 - 将技能表现绑定 Unity Prefab、AnimationClip、Projectile 与 FX。
 
 ### D2SocketRunewordService
@@ -118,7 +123,7 @@ ORK/Unity Obelisk UI
  → D2RiftService.Start
  → RiftRunState
  → D2RiftWorldBuilder.BuildFloor
- → Unity RoomPrefab/Tilemap
+ → Unity 3D RoomPrefab/NavMesh
  → ORK Combatant Spawn
 ```
 
@@ -128,7 +133,7 @@ ORK/Unity Obelisk UI
 ORK Combatant Death
  → D2RiftService
  → D2LootBridge
- → libd2-item Native Plugin
+ → D2 Native Rules Kernel (`item.drop.identity` capability)
  → D2ItemBridge
  → ORK Inventory Ground/Reward Item
 ```
@@ -138,9 +143,9 @@ ORK Combatant Death
 ```text
 ORK Equip / Socket / Cube Mutation
  → D2ItemBridge
- → D2StatBridge.Rebuild
- → ORK Status / Ability / Effect
- → D2 Combat Traits
+ → D2StatBridge.BuildInputs
+ → D2 Native Rules Kernel (only accepted capabilities)
+ → ORK Status / Ability / Effect mirror
  → UI / Tooltip refresh
 ```
 

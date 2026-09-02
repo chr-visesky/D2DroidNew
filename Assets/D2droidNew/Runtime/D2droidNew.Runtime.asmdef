@@ -1,0 +1,22 @@
+{
+  "name": "D2droidNew.Runtime",
+  "rootNamespace": "D2droidNew",
+  "references": [
+    "DungeonArchitect.Core",
+    "DungeonArchitect.Builders",
+    "DungeonArchitect.Modules.Flow.Implementations",
+    "Unity.AI.Navigation",
+    "Unity.Cinemachine",
+    "Unity.InputSystem",
+    "Unity.ugui"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

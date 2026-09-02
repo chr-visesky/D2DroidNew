@@ -1,0 +1,7 @@
+{
+  "name": "ThePhrozenKeep/D2MOO",
+  "repository": "https://github.com/ThePhrozenKeep/D2MOO.git",
+  "commit": "44a0777aa1b0854912454ee5a19d9fbc3a9dd2fc",
+  "upstream_base": "Diablo II 1.10f",
+  "role": "Pinned secondary behavior reference only; not product code or 1.14d authority"
+}

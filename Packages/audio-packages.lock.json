@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "importPolicy": "Import code-free licensed audio libraries; project and ORK events own playback selection, timing and mixing.",
+  "packages": [
+    {
+      "id": "universal-sound-fx",
+      "version": "1.6",
+      "file": "local_assets/packages/audio/universal-sound-fx/Universal Sound FX 1.6.unitypackage",
+      "sha256": "8bfd1190c681f799f287fa1c0ecd3bf9e4445e2e7cb40c20104f178a2e7c31f7",
+      "records": 10463,
+      "audioFiles": 10101,
+      "codeFiles": 0,
+      "status": "active-import"
+    }
+  ]
+}

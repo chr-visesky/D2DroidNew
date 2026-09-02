@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-09-02",
+  "scope": "Licensed local art, animation, audio and production components intended for D2roidNew",
+  "claimRule": "A package is production-used only when its imported source, mature consuming component, project binding and representative scene or gameplay evidence all exist. Presence in Assets or a package lock is not use.",
+  "statusDefinitions": {
+    "production-used-g2": "The current G2 production scene or generated Rift consumes the package and a component-owned smoke/audit has passed.",
+    "g2-wired-awaiting-loop": "The package is mapped into G2 configuration, but the current end-to-end PlayMode loop has not yet passed after the latest scene migration.",
+    "imported-cataloged-pending-integration": "The source is imported and discoverable, but no representative production binding is accepted yet.",
+    "imported-preset-pending-production-instance": "The source is cataloged for a mature generator, but the current frozen production scene contains no instance from it.",
+    "future-theme-pool": "The source is deliberately reserved for a later weighted biome/theme and must not be scattered into the current camp.",
+    "catalog-only-controller-conflict": "The source package is inventoried but not imported because its controller/scripts conflict with the adopted ORK/Mecanim ownership.",
+    "missing-import": "The licensed source package exists in inventory or the baseline calls for it, but no usable imported root is present.",
+    "reference-acquisition-pending": "The reference is not a production dependency and is waiting for official acquisition/import evidence."
+  },
+  "packages": [
+    {
+      "id": "polygon-adventure",
+      "kind": "art-environment",
+      "version": "1.7.2",
+      "importRoots": ["Assets/PolygonAdventure"],
+      "owner": "GeNa Pro controlled role presets",
+      "role": "bright wilderness and shared camp props",
+      "status": "imported-preset-pending-production-instance",
+      "evidence": [
+        "283 imported prefabs observed under Assets/PolygonAdventure",
+        "Assets/D2droidNew/SceneGeneration/Catalogs/g2-synty-prefab-catalog-v1.csv",
+        "0 Purchased=Assets/PolygonAdventure instances in build/unity-reports/g2-rogue-encampment-concept-hub-v1.txt"
+      ],
+      "nextGate": "Admit representative Adventure prop clusters into a GeNa role preset and prove at least one generated production instance without manual placement."
+    },
+    {
+      "id": "polygon-fantasy-kingdom",
+      "kind": "art-environment",
+      "version": "1.12.4",
+      "importRoots": ["Assets/Synty/PolygonFantasyKingdom"],
+      "owner": "Gaia biome plus GeNa controlled role/spline presets",
+      "role": "Rogue Encampment buildings, tents, vegetation, palisade and props",
+      "status": "production-used-g2",
+      "evidence": [
+        "2187 imported prefabs observed",
+        "334 generated production instance records in build/unity-reports/g2-rogue-encampment-concept-hub-v1.txt",
+        "build/unity-reports/g2-production-camp-binding.txt Result=PASS"
+      ],
+      "nextGate": "Complete fixed-camera Golden A/B and visual acceptance."
+    },
+    {
+      "id": "polygon-dungeon-realms",
+      "kind": "art-environment",
+      "version": "1.4.3",
+      "importRoots": ["Assets/Synty/PolygonDungeonRealms"],
+      "owner": "GeNa for admitted Hub accents; Dungeon Architect SnapGridFlow module database for Rift",
+      "role": "camp accents, obelisk, vegetation and D3-scale Rift modules/props",
+      "status": "production-used-g2",
+      "evidence": [
+        "1128 imported prefabs observed",
+        "116 generated camp instance records in build/unity-reports/g2-rogue-encampment-concept-hub-v1.txt",
+        "16 of 16 module-kit candidates admitted in build/unity-reports/g2-sgf-synty-module-kit-audit.txt"
+      ],
+      "nextGate": "Pass the latest two-floor PlayMode loop and fixed-camera Rift capture."
+    },
+    {
+      "id": "polygon-modular-fantasy-hero-characters",
+      "kind": "art-character",
+      "version": "1.4.0",
+      "importRoots": ["Assets/Synty/PolygonFantasyHeroCharacters"],
+      "owner": "ORK Combatant/model/equipment configuration plus Synty hierarchy and Animation Rigging",
+      "role": "G2 mage hero and later seven-class equipment visuals",
+      "status": "g2-wired-awaiting-loop",
+      "evidence": [
+        "900 imported prefabs observed",
+        "G2_Mage_Hero maps to Assets/Synty/PolygonFantasyHeroCharacters/Prefabs/FixedScale/ModularCharacter_01.prefab in Assets/D2droidNew/Editor/Build/G2OrkProjectSetup.cs",
+        "build/unity-reports/g2-gameplay-capability-audit.txt reports 120 presets, 720 static parts and 54 weapons"
+      ],
+      "nextGate": "Verify spawned ORK player, Animator and equipment-viewer presentation in the restored G2 PlayMode loop."
+    },
+    {
+      "id": "polygon-fantasy-rivals",
+      "kind": "art-character",
+      "version": "1.4.1",
+      "importRoots": ["Assets/Synty/PolygonFantasyRivals"],
+      "owner": "ORK Combatant configuration",
+      "role": "elite, Guardian and Boss silhouette pool",
+      "status": "imported-cataloged-pending-integration",
+      "evidence": ["77 imported prefabs observed", "No current G2 Guardian mapping references this root"],
+      "nextGate": "Select one admitted rival through an ORK Combatant visual mapping and verify the Guardian spawn; do not replace ORK spawning."
+    },
+    {
+      "id": "polygon-icons",
+      "kind": "art-icons",
+      "version": "1.2.1",
+      "importRoots": ["Assets/Synty/PolygonIcons"],
+      "owner": "ORK UI/inventory/ability configuration",
+      "role": "item, skill and status icons",
+      "status": "imported-cataloged-pending-integration",
+      "evidence": ["520 imported prefabs observed", "No accepted G2 ORK item/ability icon binding yet"],
+      "nextGate": "Bind one libd2-backed reward icon through ORK inventory UI and verify it in PlayMode."
+    },
+    {
+      "id": "polygon-particle-fx",
+      "kind": "art-vfx",
+      "version": "1.4.0",
+      "importRoots": ["Assets/Synty/PolygonParticleFX"],
+      "owner": "ORK action events plus FEEL presentation feedback",
+      "role": "shared stylized ambient/combat effect pool",
+      "status": "imported-cataloged-pending-integration",
+      "evidence": ["180 imported prefabs observed", "No accepted G2 effect event binding yet"],
+      "nextGate": "Bind one representative effect to an ORK/FEEL presentation event without moving damage authority."
+    },
+    {
+      "id": "polygon-dungeons",
+      "kind": "art-environment-character",
+      "version": "1.10.2",
+      "importRoots": ["Assets/Synty/PolygonDungeon"],
+      "owner": "ORK Combatants for characters; Dungeon Architect theme/module pools for environment",
+      "role": "G2 Skeleton and temporary Rock Golem Guardian visuals plus later dungeon variants",
+      "status": "g2-wired-awaiting-loop",
+      "evidence": [
+        "808 imported prefabs observed",
+        "Assets/D2droidNew/Editor/Build/G2OrkProjectSetup.cs maps Skeleton Soldier and Rock Golem prefabs from this root"
+      ],
+      "nextGate": "Verify ORK Skeleton and Guardian spawn/death in the restored two-floor loop; decide whether Fantasy Rivals replaces the temporary Guardian visual."
+    },
+    {
+      "id": "animation-base-locomotion",
+      "kind": "animation",
+      "version": "1.1.3",
+      "importRoots": ["Assets/Synty/AnimationBaseLocomotion"],
+      "owner": "Unity Mecanim plus ORK/Makinom animation configuration",
+      "role": "player and combatant locomotion",
+      "status": "imported-cataloged-pending-integration",
+      "evidence": ["build/unity-reports/g2-gameplay-capability-audit.txt reports 692 clips"],
+      "nextGate": "Create an approved Mecanim state/clip manifest and verify ORK-driven locomotion."
+    },
+    {
+      "id": "animation-idles",
+      "kind": "animation",
+      "version": "1.1.2",
+      "importRoots": ["Assets/Synty/AnimationIdles"],
+      "owner": "Unity Mecanim plus ORK/Makinom animation configuration",
+      "role": "safe-camp, combat and NPC idle presentation",
+      "status": "imported-cataloged-pending-integration",
+      "evidence": ["Imported root exists", "No approved G2 idle binding yet"],
+      "nextGate": "Add clips to the same approved Mecanim manifest and verify one player/NPC idle transition."
+    },
+    {
+      "id": "animation-sword-combat",
+      "kind": "animation",
+      "version": "1.2.0",
+      "importRoots": ["Assets/Synty/AnimationSwordCombat"],
+      "owner": "Unity Mecanim plus ORK battle-action Schematics",
+      "role": "melee combat presentation",
+      "status": "imported-cataloged-pending-integration",
+      "evidence": ["build/unity-reports/g2-gameplay-capability-audit.txt reports 237 clips"],
+      "nextGate": "Verify one ORK melee action state and animation event mapping."
+    },
+    {
+      "id": "animation-bow-combat",
+      "kind": "animation",
+      "version": "1.0.0",
+      "importRoots": ["Assets/Synty/AnimationBowCombat"],
+      "owner": "Unity Mecanim plus ORK battle-action Schematics",
+      "role": "ranged combat presentation",
+      "status": "imported-cataloged-pending-integration",
+      "evidence": ["build/unity-reports/g2-gameplay-capability-audit.txt reports 1001 clips"],
+      "nextGate": "Verify one ORK ranged action state, projectile release event and Animation Rigging correction."
+    },
+    {
+      "id": "interface-fantasy-menus",
+      "kind": "art-ui",
+      "version": "1.0.2",
+      "importRoots": ["Assets/Synty/InterfaceFantasyMenus"],
+      "owner": "ORK UI",
+      "role": "menus, inventory and dialog presentation",
+      "status": "imported-cataloged-pending-integration",
+      "evidence": ["210 imported prefabs observed", "Current G2 HUD is not accepted as a binding from this package"],
+      "nextGate": "Build one ORK-owned menu/inventory screen from admitted package prefabs and verify landscape/mobile scaling."
+    },
+    {
+      "id": "interface-fantasy-warrior-hud",
+      "kind": "art-ui",
+      "version": "1.0.4",
+      "importRoots": ["Assets/Synty/InterfaceFantasyWarriorHUD"],
+      "owner": "ORK HUD plus Unity Input System On-Screen controls",
+      "role": "ARPG HUD and mobile control presentation",
+      "status": "imported-cataloged-pending-integration",
+      "evidence": ["261 imported prefabs observed", "No accepted G2 package-prefab HUD binding yet"],
+      "nextGate": "Replace the temporary visual shell through ORK HUD configuration and verify 1920x1080 plus Android aspect ratios."
+    },
+    {
+      "id": "polygon-nature-biomes-arid-desert",
+      "kind": "art-environment",
+      "version": "1.5.1",
+      "importRoots": ["Assets/Synty/PolygonNatureBiomes"],
+      "owner": "Gaia biome and GeNa role presets",
+      "role": "later desert Rift/world theme pool",
+      "status": "future-theme-pool",
+      "evidence": ["Imported combined Nature Biomes root exists", "Not appropriate for the current bright forest Rogue Encampment"],
+      "nextGate": "Create a separate admitted desert biome/theme and representative generated smoke."
+    },
+    {
+      "id": "polygon-swamp-marshland",
+      "kind": "art-environment",
+      "version": "1.10.3",
+      "importRoots": ["Assets/Synty/PolygonNatureBiomes/PNB_Swamp_Marshland"],
+      "owner": "Gaia biome and GeNa role presets",
+      "role": "later swamp Rift/world theme pool",
+      "status": "future-theme-pool",
+      "evidence": ["Imported swamp subtree exists", "Not appropriate for the current bright forest Rogue Encampment"],
+      "nextGate": "Create a separate admitted swamp biome/theme and representative generated smoke."
+    },
+    {
+      "id": "polygon-fantasy-village",
+      "kind": "art-environment",
+      "version": "unknown",
+      "importRoots": [],
+      "owner": "Gaia/GeNa if acquired",
+      "role": "optional bright village/wilderness expansion",
+      "status": "missing-import",
+      "evidence": ["Packages/synty-packages.lock.json lists it under missingFromBaseline"],
+      "nextGate": "Only add if the user supplies a licensed package; it is not required to finish the current G2 camp because Kingdom/Adventure/Dungeon Realms are already the adopted baseline."
+    },
+    {
+      "id": "mage-animation-pack",
+      "kind": "animation",
+      "version": "1.0",
+      "importRoots": ["Assets/MageAnimationPack"],
+      "owner": "Unity Mecanim plus ORK battle-action Schematics",
+      "role": "mage combat animation source",
+      "status": "imported-cataloged-pending-integration",
+      "evidence": ["build/unity-reports/g2-gameplay-capability-audit.txt reports 971 clips", "Assets/D2droidNew/Tests/EditMode/G1BootstrapTests.cs verifies a representative source"],
+      "nextGate": "Map approved cast clips/events to the G2 Mage ORK ability action and verify in PlayMode."
+    },
+    {
+      "id": "rpg-character-mecanim-animation-pack",
+      "kind": "animation",
+      "version": "7.2.2",
+      "importRoots": [],
+      "owner": "Catalog only until clip extraction is approved",
+      "role": "optional supplemental character motion",
+      "status": "catalog-only-controller-conflict",
+      "evidence": ["Packages/animation-packages.lock.json records 124 code files and the conflict policy"],
+      "nextGate": "Extract only approved clips into the adopted Mecanim/ORK flow; never import its parallel controller/runtime wholesale."
+    },
+    {
+      "id": "mage-warrior-mecanim-animation-pack",
+      "kind": "animation",
+      "version": "2.4.1",
+      "importRoots": [],
+      "owner": "Catalog only until clip extraction is approved",
+      "role": "optional supplemental mage/melee motion",
+      "status": "catalog-only-controller-conflict",
+      "evidence": ["Packages/animation-packages.lock.json records 31 code files and the conflict policy"],
+      "nextGate": "Extract only approved clips into the adopted Mecanim/ORK flow; never import its parallel controller/runtime wholesale."
+    },
+    {
+      "id": "epic-toon-fx",
+      "kind": "art-vfx-audio",
+      "version": "1.81",
+      "importRoots": ["Assets/Epic Toon FX"],
+      "owner": "ORK action events plus FEEL presentation feedback",
+      "role": "primary high-quality cartoon combat VFX library",
+      "status": "imported-cataloged-pending-integration",
+      "evidence": ["1447 imported prefabs observed", "Assets/D2droidNew/Tests/EditMode/G1BootstrapTests.cs verifies BloodExplosion.prefab", "No accepted G2 action-event binding yet"],
+      "nextGate": "Bind one representative hit/death effect to an ORK/FEEL presentation event and verify no gameplay-state write."
+    },
+    {
+      "id": "super-magic-fx",
+      "kind": "art-vfx",
+      "version": "1.8",
+      "importRoots": [],
+      "owner": "ORK action events plus FEEL presentation feedback after import",
+      "role": "secondary spell, elemental and status-effect library",
+      "status": "missing-import",
+      "evidence": ["Packages/vfx-packages.lock.json says active-import", "No Assets/Super Magic FX or equivalent imported root was observed"],
+      "nextGate": "Correct the stale lock claim, import the licensed package through the deterministic pipeline, then run material/shader and representative effect admission."
+    },
+    {
+      "id": "universal-sound-fx",
+      "kind": "audio",
+      "version": "1.6",
+      "importRoots": ["Assets/Universal Sound FX"],
+      "owner": "ORK audio/event configuration",
+      "role": "combat, UI, environment and reward audio pool",
+      "status": "imported-cataloged-pending-integration",
+      "evidence": ["10101 imported audio files observed", "Assets/D2droidNew/Tests/EditMode/G1BootstrapTests.cs verifies one representative clip", "No accepted G2 ORK audio event binding yet"],
+      "nextGate": "Bind one camp ambience and one combat/reward event through ORK audio configuration and verify mixing in PlayMode."
+    },
+    {
+      "id": "gaia-pro-vs",
+      "kind": "production-component",
+      "version": "4.2.5",
+      "importRoots": ["Assets/Procedural Worlds"],
+      "owner": "Gaia Pro",
+      "role": "fixed Hub terrain, biome, ground cover and environment base",
+      "status": "production-used-g2",
+      "evidence": ["build/unity-reports/g2-gaia-biome-smoke.txt", "build/unity-reports/g2-production-camp-binding.txt names Gaia as EnvironmentOwner"],
+      "nextGate": "Compare production rendering to the isolated official Golden B without transferring scene ownership."
+    },
+    {
+      "id": "gena-pro",
+      "kind": "production-component",
+      "version": "3.5.11",
+      "importRoots": ["Assets/Procedural Worlds"],
+      "owner": "GeNa Pro",
+      "role": "fixed Hub roads, zones, palisade, structures and prop clusters",
+      "status": "production-used-g2",
+      "evidence": ["29 concept spawners and 46 frozen authoring components in build/unity-reports/g2-production-camp-binding.txt", "PalisadeGenerationOwner=GeNaNativeSplineSpawner in build/unity-reports/g2-rogue-encampment-concept-hub-v1.txt"],
+      "nextGate": "Complete fixed-camera visual acceptance of the frozen production output."
+    },
+    {
+      "id": "ork-framework-3",
+      "kind": "production-component",
+      "version": "3.24.0",
+      "importRoots": ["Assets/Gaming Is Love"],
+      "owner": "ORK Framework",
+      "role": "RPG host, Combatants, battle actions, UI/inventory host and save host",
+      "status": "g2-wired-awaiting-loop",
+      "evidence": ["build/unity-reports/g2-gameplay-capability-audit.txt", "Assets/D2droidNew/Editor/Build/G2OrkProjectSetup.cs", "build/unity-reports/g2-production-camp-binding.txt names ORK3 in GameplayOwner"],
+      "nextGate": "Pass camp-to-Rift combat, progress, Guardian, drop and save/restore PlayMode evidence."
+    },
+    {
+      "id": "dungeon-architect",
+      "kind": "production-component",
+      "version": "1.23.0",
+      "importRoots": ["Assets/CodeRespawn/DungeonArchitect"],
+      "owner": "Dungeon Architect SnapGridFlow",
+      "role": "random D3-scale Rift topology, module composition, markers and runtime navigation integration",
+      "status": "production-used-g2",
+      "evidence": ["build/unity-reports/g2-sgf-synty-component-smoke.txt", "build/unity-reports/g2-sgf-synty-module-kit-audit.txt", "docs/evidence/G2_DA_SGF_D3_NAVIGATION_2026-09-01.md"],
+      "nextGate": "Pass latest two-floor runtime loop and save/resume after the production-camp migration."
+    },
+    {
+      "id": "feel",
+      "kind": "production-component",
+      "version": "6.0",
+      "importRoots": ["Assets/Feel"],
+      "owner": "FEEL presentation only",
+      "role": "combat and interaction feedback",
+      "status": "g2-wired-awaiting-loop",
+      "evidence": ["Assets/D2droidNew/Editor/Build/G2ProjectSetup.cs requires MMF_Player", "Assets/D2droidNew/Tests/EditMode/G2SceneContractTests.cs verifies the type"],
+      "nextGate": "Verify representative feedback during the G2 PlayMode loop and confirm it never writes damage/progress/drop state."
+    },
+    {
+      "id": "dotween-pro",
+      "kind": "production-component",
+      "version": "1.0.430",
+      "importRoots": ["Assets/Plugins/Demigiant"],
+      "owner": "DOTween Pro presentation only",
+      "role": "HUD and interaction presentation tweening",
+      "status": "g2-wired-awaiting-loop",
+      "evidence": ["Assets/D2droidNew/Editor/Build/G2ProjectSetup.cs requires DOTweenAnimation", "Assets/D2droidNew/Tests/EditMode/G2SceneContractTests.cs verifies the type"],
+      "nextGate": "Verify representative HUD/interaction tween during the G2 PlayMode loop and confirm it never writes gameplay state."
+    },
+    {
+      "id": "unity-fantasy-kingdom-urp-reference",
+      "kind": "golden-reference",
+      "version": "1.0.1",
+      "importRoots": [],
+      "owner": "Isolated reference project only",
+      "role": "Golden B for URP, lighting, shadows, APV, PostFX, vegetation density and camera comparison",
+      "status": "reference-acquisition-pending",
+      "evidence": ["build/unity-reports/g2-official-reference-acquisition.txt currently reports Editor Asset Store not logged in"],
+      "nextGate": "After manual Editor login, download through Unity's official Asset Store manager and import into an isolated project, never the production Assets tree."
+    }
+  ]
+}

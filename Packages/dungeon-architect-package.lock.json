@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "name": "Dungeon Architect",
+  "version": "1.23.0",
+  "exportedWithUnity": "6000.3.19",
+  "source_file": "local_assets/packages/framework/dungeon-architect/Dungeon Architect 1.23.0 u6000.3.19.unitypackage",
+  "sha256": "3c351adbf65b145c55f769a715a1c62c36b61c9affc41706836a5191fd1f757d",
+  "records": 3941,
+  "codeFiles": 894,
+  "role": "G2 procedural Rift layout and dungeon authoring framework behind D2RiftWorldBuilder adapter",
+  "status": "imported-g2-validation"
+}

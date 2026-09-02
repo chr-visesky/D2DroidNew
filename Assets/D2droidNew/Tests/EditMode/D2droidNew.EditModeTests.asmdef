@@ -1,0 +1,33 @@
+{
+  "name": "D2droidNew.EditModeTests",
+  "rootNamespace": "D2droidNew.Tests.EditMode",
+  "references": [
+    "D2droidNew.Runtime",
+    "D2droidNew.Editor",
+    "DungeonArchitect.Core",
+    "DungeonArchitect.Builders",
+    "DungeonArchitect.Modules.Flow",
+    "DungeonArchitect.Modules.Flow.Implementations",
+    "DungeonArchitect.Modules.Graph",
+    "Unity.AI.Navigation",
+    "Unity.Cinemachine",
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.ugui"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

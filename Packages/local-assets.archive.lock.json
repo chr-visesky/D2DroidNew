@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "policy": "Preserved local inputs that are not imported into the Unity mainline.",
+  "files": [
+    {
+      "role": "original-wrapped-package",
+      "file": "local_assets/archive/wrapped/Fantasy_Menus_-_Synty_INTERFACE_-_GUI_v1.0.2.unitypackage",
+      "sha256": "f98fa82da8fd276961d965082ca79a81b34fb0699b6afa4579d2633fccb81b4c"
+    },
+    {
+      "role": "older-version",
+      "file": "local_assets/archive/older-versions/POLYGON - Fantasy Rivals Pack - Art by Synty v1.4.0.unitypackage",
+      "sha256": "2bd4ee46cb274b699c3e4d7ec56bd35d29a68b360963094d0ae0d62d4ea3e897"
+    },
+    {
+      "role": "older-version",
+      "file": "local_assets/archive/older-versions/POLYGON - Icons Pack - Art by Synty v1.2.0.unitypackage",
+      "sha256": "acf004a4edb07ce0bfb623ec62abb5a10af4e17a849593240b9967bf1152d548"
+    },
+    {
+      "role": "older-version",
+      "file": "local_assets/archive/older-versions/POLYGON - Fantasy Kingdom Pack - Art by Synty 1.12.3.unitypackage",
+      "sha256": "824fde9330b7499e7ca3efe5874723dfe8d2e177e950f10b8b55928408dd6959"
+    },
+    {
+      "role": "source-files",
+      "file": "local_assets/source/environment/POLYGON_Adventure_Pack_SourceFiles_v4.zip",
+      "sha256": "b63ff44603328ced4a2fbe97625fbfc5ec9b32034eda07f304cd0ab203ff0187"
+    },
+    {
+      "role": "source-files",
+      "file": "local_assets/source/animation/ANIMATION_Base_Locomotion_SourceFiles_v3.zip",
+      "sha256": "948051cbc770380a86142bdea0ca3932e3b5b1a83863bda02c81bd0271020f3b"
+    },
+    {
+      "role": "source-files",
+      "file": "local_assets/source/vfx/POLYGON_Particle_FX_SourceFiles_v2.zip",
+      "sha256": "3c5d3202b6244c1510b52f1b0a1d26268134c5a2d03c01ca60fd0cddb8120847"
+    },
+    {
+      "role": "unreal-package",
+      "file": "local_assets/unreal/POLYGON_Adventure_Pack_Unreal_4_25_v1_8_2.zip",
+      "sha256": "b82a98131159fd56387e758aa92e46fe02c3e2805ecd81d59d4579454e8eb795"
+    },
+    {
+      "role": "unreal-package",
+      "file": "local_assets/unreal/POLYGON_Adventure_Pack_Unreal_5_3_v1_9_0.zip",
+      "sha256": "1e6946aa80a82e49aee8f76b6b23a04042908db7581d668e44f7a98034c165de"
+    }
+  ]
+}

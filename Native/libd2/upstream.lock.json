@@ -1,0 +1,7 @@
+{
+  "name": "jaenster/libd2",
+  "source": "third_party/libd2",
+  "repository": "https://github.com/jaenster/libd2.git",
+  "commit": "ac4d735e57fcab6a3c356f810bb256da95a93716",
+  "role": "Pinned candidate D2 item, data and rules source; capability-gated before product authority"
+}

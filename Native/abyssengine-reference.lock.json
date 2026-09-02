@@ -1,0 +1,6 @@
+{
+  "name": "AbyssEngine/AbyssEngine",
+  "repository": "https://github.com/AbyssEngine/AbyssEngine.git",
+  "commit": "885eea067f0d41a4fb75de2e88b3704215859a58",
+  "role": "Reference-only source for D2 resources, animation, scenes, entities and data readers; never a runtime authority"
+}

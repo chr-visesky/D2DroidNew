@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "integrationPolicy": "Components execute presentation mechanics only; ORK and D2droid Runtime remain authoritative for gameplay state and timing decisions.",
+  "compatibilityPatches": [
+    {
+      "component": "FEEL 6.0",
+      "target": "Unity 6000.3",
+      "patch": "scripts/windows/patch-feel-unity-6000.3.ps1",
+      "reason": "Add explicit FindObjectsSortMode.None arguments required by Unity 6000.3."
+    },
+    {
+      "component": "Dungeon Architect 1.23.0",
+      "target": "Unity 6000.3 / Synty mobile meshes",
+      "patch": "scripts/windows/patch-dungeon-architect-navigation.ps1",
+      "reason": "Serialize the vendor navigation source mode so Collision can be configured without enabling mesh Read/Write or adding a parallel navigation system."
+    }
+  ],
+  "packages": [
+    {
+      "id": "dotween-pro",
+      "name": "DOTween Pro",
+      "version": "1.0.430",
+      "file": "local_assets/packages/framework/presentation/dotween-pro/DOTween Pro 1.0.430.unitypackage",
+      "sha256": "2244448acb4b8cbb2ef97794d1c22d7e4225e1a506fec79c357dafcda6d4882f",
+      "records": 191,
+      "codeFiles": 24,
+      "status": "active-import"
+    },
+    {
+      "id": "feel",
+      "name": "FEEL",
+      "version": "6.0",
+      "file": "local_assets/packages/framework/presentation/feel/Feel v6.0.unitypackage",
+      "sha256": "b422040ecba5efd0b6b54f2667d7ba2bbba30e7511e2f10b6bfd8fceb7dd4438",
+      "records": 2797,
+      "codeFiles": 913,
+      "status": "active-import"
+    }
+  ]
+}

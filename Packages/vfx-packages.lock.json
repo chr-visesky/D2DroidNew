@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "importPolicy": "Import as the high-quality cartoon combat VFX library; project bindings own gameplay timing and effect selection.",
+  "packages": [
+    {
+      "id": "epic-toon-fx",
+      "version": "1.81",
+      "file": "local_assets/packages/vfx/epic-toon-fx/Epic Toon FX 1.81.unitypackage",
+      "sha256": "1ed8e8251c10961fa45927e0d92c4f8c05e4c5ba23aad3cf84586c71de160e79",
+      "records": 2739,
+      "codeFiles": 17,
+      "status": "active-import"
+    },
+    {
+      "id": "super-magic-fx",
+      "version": "1.8",
+      "file": "local_assets/packages/vfx/super-magic-fx/Super Magic FX - 1700 Unique VFX 1.8.unitypackage",
+      "sha256": "28a789cea644d546e05dd25d04a49c3324196aeb115a7ff116e7c50b22d60698",
+      "records": 6945,
+      "codeFiles": 6,
+      "status": "missing-import"
+    }
+  ]
+}

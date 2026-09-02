@@ -69,13 +69,28 @@ D2 TXT/TBL
   → Validator report
 ```
 
+## 4.1 D2 功能参考与映射门
+
+任何技能、战斗、背包、装备、投射物、实体、资源动画或数据读取功能，在写项目实现前先建立
+reference mapping：
+
+```text
+libd2 → 1.14d 原始数据 → D2MOO → 旧 OpenDiablo2/AbyssEngine → Phrozen Keep → Unity/ORK
+```
+
+mapping 至少记录上游 commit、文件/符号、版本差异、可复用部分、ORK/Unity owner 和 Golden/测试。
+旧 OpenDiablo2 重点覆盖 Skill Tree、Inventory、Equipment、Projectile/Entity 与现代引擎数据组织；
+AbyssEngine 重点覆盖 D2 资源、动画、场景/实体与数据读取。未完成这一步时不得仅凭功能名自行设计。
+参考引擎不进入运行时，不能产生第二套 Gameplay Authority。
+
+
 ## 5. 素材生成闭环
 
 ```text
-DCC/DC6/DT1/DS1/COF/WAV
-  → offline converter
-  → Sprite/Tile/RoomPrefab/AnimationClip/Audio
-  → Unity Asset Import
+Synty package lock + authorized D2 UI/Icon/Audio inputs
+  → deterministic local package merge / offline converter
+  → 3D Prefab/Material/Animator/VFX/Audio
+  → Unity Asset Import and visual bindings
   → RiftTheme catalog
   → visual smoke
 ```
@@ -83,13 +98,15 @@ DCC/DC6/DT1/DS1/COF/WAV
 ## 6. 每次提交 Gate
 
 1. C# compile；
-2. EditMode tests；
-3. ORK/D2 data validation；
-4. D2 gameplay stat coverage；
-5. Prefab/Asset reference validation；
-6. PlayMode smoke；
-7. Android build smoke；
-8. Git diff review。
+2. Native pinned-source/toolchain/build tests（发生 Native 变更时）；
+3. Managed→Native ABI layout/load probe；
+4. EditMode tests；
+5. ORK/D2 data validation；
+6. D2 gameplay capability/stat coverage；
+7. Prefab/Asset reference validation；
+8. PlayMode smoke；
+9. Android build/runtime smoke；
+10. Git diff review。
 
 ## 7. PlayMode smoke
 
@@ -102,7 +119,7 @@ DCC/DC6/DT1/DS1/COF/WAV
  → Spawn Fallen
  → Sorceress 施放技能
  → Fallen 死亡
- → libd2-item 生成装备
+ → D2 Native Rules Kernel 生成装备（仅调用已通过 Gate 的能力）
  → 拾取
  → 穿戴
  → 属性变化
@@ -117,5 +134,6 @@ DCC/DC6/DT1/DS1/COF/WAV
 - Unity Package 写入 `Packages/manifest.json` 与 `packages-lock.json`；
 - ORK package 记录版本、来源与 SHA-256；
 - libd2 记录 Git commit；
+- Zig 记录版本、下载地址、SHA-256 和项目本地安装范围；
 - 内容编译器记录 catalog revision；
 - 转换素材记录 conversion manifest。

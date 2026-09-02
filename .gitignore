@@ -21,13 +21,20 @@
 __pycache__/
 *.pyc
 .venv/
+**/bin/
+**/obj/
+**/.zig-cache/
+**/zig-out/
 
 # Local asset inputs and generated packs
 /local_assets/
+/local/
+/download/
 /assets/raw/
 /assets/generated/
 /game/generated/
 /tools/work/
+/third_party/reference-sources/
 
 # Original Diablo II container and source formats
 *.mpq
@@ -41,9 +48,65 @@ __pycache__/
 
 # Android
 .gradle/
+/.utmp/
 local.properties
 *.apk
 *.aab
+
+# Unity generated state
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/Builds/
+/.utmp/
+/tmp/
+*.csproj
+*.sln
+*.slnx
+
+# Licensed/local Unity packages are pinned by lock manifests, not redistributed
+/*.unitypackage
+/Assets/Gaming Is Love/
+/Assets/Gaming Is Love.meta
+/Assets/Synty/
+/Assets/Synty.meta
+/Assets/PolygonAdventure/
+/Assets/PolygonAdventure.meta
+/Assets/MageAnimationPack/
+/Assets/MageAnimationPack.meta
+/Assets/Epic Toon FX/
+/Assets/Epic Toon FX.meta
+/Assets/Piloto Studio/
+/Assets/Piloto Studio.meta
+/Assets/Universal Sound FX/
+/Assets/Universal Sound FX.meta
+/Assets/Feel/
+/Assets/Feel.meta
+/Assets/Plugins/Demigiant/
+/Assets/Plugins/Demigiant.meta
+/Assets/Plugins.meta
+/Assets/CodeRespawn/
+/Assets/CodeRespawn.meta
+/Assets/Procedural Worlds/
+/Assets/Procedural Worlds.meta
+/Assets/Gizmos/
+/Assets/Gizmos.meta
+/Assets/Scenes/
+/Assets/Scenes.meta
+/Assets/Settings/
+/Assets/Settings.meta
+/Assets/Resources.meta
+
+# Gaia authoring creates a new timestamped session on every regeneration.
+# Keep only the frozen G2 production session; older sessions are local history.
+/Assets/Gaia User Data/*
+!/Assets/Gaia User Data/Sessions/
+/Assets/Gaia User Data/Sessions/*
+!/Assets/Gaia User Data/Sessions/GS-20260902 - 124440/
+!/Assets/Gaia User Data/Sessions/GS-20260902 - 124440/**
 
 # OS
 .DS_Store

@@ -2,13 +2,13 @@
 
 ## 1. 总体模型
 
-D2droidNew 使用 **libd2-item 生成结果 + ORK Inventory/Equipment 实例 + D2ItemPayload** 组成完整物品实例。
+D2droidNew 使用 **证据通过的 Native Item 能力 + ORK Inventory/Equipment 实例 + D2ItemPayload** 组成完整物品实例。当前 upstream ABI v2 只能提供掉落身份；完整 RolledStat 属于 ABI v3 待实现能力。
 
 ```text
 Treasure Class / MF / Seed
         │
         ▼
-    libd2-item
+ D2 Native Rules Kernel
         │
  D2BuiltItem + RolledStat[]
         │
@@ -48,6 +48,10 @@ identified
 ```
 
 ORK 实例承担库存、装备槽、商店、仓库和保存宿主；D2ItemPayload 承担 D2 身份、随机结果和专属生命周期。
+
+G2 只实现上述模型的最小垂直切片：`libd2-item` ABI 2 生成一个 Reward Cache 身份 payload，
+`RiftRunState` 保存该 payload，ORK `ItemShortcut` 以稳定 run GUID 和实例变量承载它。完整 RolledStat、
+装备生效、地面拾取、商店/仓库等仍属于 G4/G5，不能由 G2 的 generic host item 冒充完成。
 
 ## 3. Stat 映射
 
@@ -135,8 +139,8 @@ ORK Equipment Instance
 ```
 
 - Socket Entry 保持顺序；
-- Rune/Gem property 来自 libd2-item；
-- Runeword detection 与 property roll 来自 libd2-item；
+- Rune/Gem property 来自通过 Gate 的 Native item capability；
+- Runeword detection 与 property roll 来自通过 Gate 的 Native item capability；
 - D2SocketRunewordService 聚合底材、Rune 与 Runeword 属性；
 - D2ItemBridge 将结果刷新为 ORK Status/Ability 与 D2 Combat Trait。
 
@@ -175,4 +179,17 @@ ORK Class
             └─ presentation binding
 ```
 
-D2SkillBridge 聚合职业、技能树、装备和临时效果，生成最终 Effective Level 与技能参数。
+D2ItemBridge/D2SkillBridge 采集职业、技能树、装备和临时效果输入。最终 Effective Level、Synergy 与技能参数只有在对应 Native capability 通过 Gate 后才由 Native 计算；此前仅允许测试 fixture，不得形成第二套发布公式。
+
+## 9. Build 与 Combat 状态分离
+
+```text
+D2BuildSnapshot   装备、技能、Stat Atom、Ruleset/Catalog/Source revision
+D2CombatState     当前资源、Buff/Curse、Cooldown、Corpse、Summon、State revision
+D2AttackContext   单次技能/攻击事务、环境参数、RNG state/stream/cursor
+```
+
+- BuildSnapshot 是不可变构筑输入，不随每帧资源变化重建；
+- CombatState 是可变状态，Native 返回 mutation/result 后由 D2droid Runtime 事务式提交；
+- AttackContext 只存在于单次规则调用，禁止使用隐藏全局 RNG；
+- ORK 保存容器和镜像值，但不重复计算已由 Native 接管的 D2 公式。

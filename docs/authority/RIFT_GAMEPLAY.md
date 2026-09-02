@@ -104,7 +104,7 @@ progress_budget
 optional_event_slots
 ```
 
-FLARE Procgen 负责连接房间和生成可行走地图。D2 DS1 可以离线转成房间模板，但不能把原版五幕 Level Graph 带入运行时。
+D2RiftWorldBuilder 负责连接 Synty 3D RoomPrefab、烘焙/更新导航并生成可行走地图。布局由 Seed 和项目 Room Graph 决定，不导入 D2 原版五幕 Level Graph。
 
 ## 6. 怪物与进度
 
@@ -119,7 +119,7 @@ FLARE Procgen 负责连接房间和生成可行走地图。D2 DS1 可以离线�
 ## 7. 难度与层级
 
 - `area_level` 负责 D2 TC/ilvl/qlvl 相关输入，建议限制在 1～99；
-- `rank` 可无限或高于 99；超过 D2 数据等级范围后的难度通过 FLARE HP、伤害、密度、精英和 Modifier 倍率继续扩展；
+- `rank` 可无限或高于 99；超过 D2 数据等级范围后的难度通过项目规则配置 HP、伤害、密度、精英和 Modifier 倍率继续扩展，且不得覆盖证据通过的 D2 机制公式；
 - 普通秘境以角色等级和选择难度计算 area level；
 - 大秘境以 rank 计算 area level 与额外倍率；
 - 具体曲线属于 Balance Data，不硬编码在 C++。

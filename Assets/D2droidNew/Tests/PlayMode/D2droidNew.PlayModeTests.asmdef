@@ -1,0 +1,23 @@
+{
+  "name": "D2droidNew.PlayModeTests",
+  "rootNamespace": "D2droidNew.Tests.PlayMode",
+  "references": [
+    "D2droidNew.Runtime",
+    "Unity.AI.Navigation"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Makinom2.dll",
+    "ORKFramework3.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

@@ -3,149 +3,133 @@
 ## 1. 总体管线
 
 ```text
-用户本地 D2 安装
-  │
-  ├─ MPQ + TXT + TBL
-  ├─ DCC/DC6/COF
-  ├─ DT1/DS1
-  └─ WAV
-        │
-        ▼
- D2 Asset & Content Compiler
-        │
-        ├─ normalized catalogs
-        ├─ PNG/Sprite atlases
-        ├─ AnimationClip data
-        ├─ Unity Tile/Tilemap data
-        ├─ RoomPrefab manifests
-        ├─ Audio assets
-        └─ conversion-manifest.json
-        │
-        ▼
- Unity Editor Importers
-        │
-        ├─ ORK Class/Ability/Equipment/Combatant
-        ├─ ScriptableObject catalogs
-        ├─ SpriteAtlas
-        ├─ Animator/AnimationClip
-        ├─ Tile assets
-        ├─ RoomPrefab
-        └─ RiftTheme assets
+Licensed local Synty Unity packages
+  → SHA-256 verification
+  → deterministic package merge
+  → Assets/Synty (local, Git-ignored)
+  → Prefab / Mesh / Material / Texture / Animator sources
+
+User-authorized D2 data inputs
+  → D2 Content Compiler
+  → normalized catalogs
+  → Unity Editor Importers
+  → ORK Class / Ability / Equipment / Combatant
+  → ScriptableObject catalogs / validators
+
+Project presentation layer
+  → 3D RoomPrefab / CharacterPreset / EquipmentVisual / VFX
+  → RiftTheme catalog
+  → Windows + Android visual/performance smoke
 ```
 
-## 2. 转换矩阵
+## 2. Visual authority
 
-| D2 输入 | Unity 输出 | 用途 |
+| Input | Unity output/use | Authority |
 |---|---|---|
-| `DCC` | Sprite atlas + AnimationClip | 怪物、职业、召唤物、特效 |
-| `DC6` | Sprite/atlas | 物品图标、UI、对象、技能特效 |
-| `COF` / Composite | 预烘焙角色/怪物 Sprite set | 方向、动作与基础外观 |
-| `DT1` | SpriteAtlas + Tile assets + collision metadata | 秘境地面、墙体、装饰、遮挡 |
-| `DS1` | RoomPrefab manifest + Tilemap prefab | 秘境房间/Preset |
-| `TXT` | normalized catalog + ORK/ScriptableObject data | 物品、怪物、技能、TC、Rune、Cube |
-| `TBL` | localization catalog | 名称与说明 |
-| `WAV` | Unity AudioClip source | 音效与环境声 |
+| Fantasy Kingdom + Adventure | camp, bright wilderness, roads, buildings and shared props | primary Hub/world baseline through Gaia/GeNa |
+| Dungeon Realms + Dungeons | cave, dungeon, undead, demon and endgame SnapGridFlow modules | primary Rift baseline through Dungeon Architect |
+| Nature Biomes Arid Desert + Swamp Marshland | later desert/swamp Biomes, terrain dressing and theme variants | Gaia/GeNa environment expansion pool |
+| Modular Fantasy Hero Characters | seven-class bodies, armor, weapons and shields | primary player baseline |
+| Fantasy Rivals | elite, Guardian and Boss silhouettes | primary elite/Boss character pool |
+| Base Locomotion / Idles / Sword / Bow / Mage animation packs | locomotion, melee, ranged and caster combat motion | Mecanim/ORK animation source pool |
+| POLYGON Icons + Fantasy Menus + Fantasy Warrior HUD | item/skill icons, menus, HUD and mobile controls | ORK UI/presentation source pool |
+| POLYGON Particle FX | shared stylized ambient and combat effects | baseline Synty VFX pool |
+| Epic Toon FX 1.81 | cartoon combat effects, materials and effect audio | primary VFX source library |
+| Super Magic FX 1.8 | broad spell, elemental and status-effect library | secondary spell VFX source library |
+| D2 TXT/TBL | gameplay catalogs and localization | data semantics |
+| Authorized UI/Icon/Audio inputs | UI theme, item icons and audio | supporting presentation |
 
-## 3. Rift Theme
+Synty source payloads are licensed local dependencies. Git tracks only the package lock, importer and project-owned bindings; it does not redistribute `.unitypackage` files or `Assets/Synty`.
 
-每个主题由以下资源组成：
+## 3. Deterministic package merge
+
+`Packages/synty-packages.lock.json` records package ID, version, filename, SHA-256 and import order. Later packages replace shared GUID records. The original baseline order was:
+
+```text
+Fantasy Kingdom
+  → Dungeon Realms
+  → Modular Fantasy Hero Characters
+  → Dungeons
+```
+
+The current lock additionally includes Adventure, Fantasy Rivals, Icons, Particle FX, the four Synty animation packs, both Interface packs, Arid Desert and Swamp Marshland. The lock order selects the newest installed shared `PolygonGeneric` material/shader payload while retaining package-specific assets. `scripts/windows/import-synty-packages.ps1` validates paths remain under `Assets/` and preserves every Unity GUID/meta file.
+
+### Purchased-package coverage rule
+
+Every current-version purchased package must have a registered production role, an exact catalog or clip/VFX/UI manifest, a consuming mature component and at least one representative integration smoke before its capability is called used. This does not mean placing every Prefab in one scene. Variants that do not fit the active scene stay in the appropriate weighted theme pool rather than being randomly scattered.
+
+- Hub environment assets are consumed only through admitted Gaia/GeNa profiles and role Presets.
+- Rift environment assets are consumed through admitted Dungeon Architect module databases and marker/theme pools.
+- Character/equipment assets are consumed through the Synty hierarchy plus ORK Equipment Viewer/slots and Mecanim/Animation Rigging.
+- Animation, UI and VFX packages are consumed through ORK/Mecanim, ORK UI, FEEL and DOTween bindings; they do not become gameplay authorities.
+- Controller-heavy animation packages may remain catalog-only until approved clips are extracted without importing their conflicting controllers/scripts. That still requires a clip manifest and a real Mecanim/ORK smoke before claiming use.
+- Older versions, source archives and Unreal packages are preserved inputs, not separate production dependencies and are not required to appear in Unity output.
+
+## 4. Rift Theme
 
 ```text
 RiftTheme
-  ├─ TileSet
-  ├─ RoomPrefab pool
-  ├─ Corridor set
-  ├─ Monster pool
-  ├─ Elite pool
-  ├─ Guardian pool
-  ├─ Prop set
-  ├─ Ambient audio
-  └─ Lighting profile
+  ├─ 3D RoomPrefab pool
+  ├─ corridor/socket set
+  ├─ navigation/collision profile
+  ├─ Monster / Elite / Guardian pools
+  ├─ prop set
+  ├─ ambient audio
+  ├─ URP lighting/volume profile
+  └─ Android budget profile
 ```
 
-首批主题覆盖 Rogue Wilderness、Crypt/Catacombs、Desert/Tomb、Arcane、Jungle/Temple、Hell、Ice/Cavern 等视觉生态。
+First themes use bright Kingdom/Village-like wilderness, castle spaces and Dungeon Realms cave/dungeon spaces. Theme identity comes from layout, lighting, VFX, prop density and audio as well as mesh selection.
 
-## 4. RoomPrefab
+Additional local theme sources include Synty Arid Desert and Swamp Marshland. Dungeon Architect is the adopted Rift layout owner: SnapGridFlow generates module topology and placeable markers, while admitted Synty Prefabs remain the visual authority.
 
-DS1/Preset 经转换后形成 RoomPrefab 数据：
+## 5. 3D RoomPrefab contract
 
-- entrance sockets；
-- exit sockets；
-- walkable/collision mask；
-- spawn zones；
-- event sockets；
-- prop sockets；
-- guardian arena tag；
-- nav metadata；
-- theme tags。
+Each room module exposes:
 
-`D2RiftWorldBuilder` 使用 Room Graph 将这些房间组合为 Seed 可重复的连续楼层。
+- entrance and exit sockets;
+- walkable and collision bounds;
+- NavMesh/navigation data;
+- spawn and event zones;
+- prop and VFX sockets;
+- guardian-arena tag;
+- occlusion/camera bounds;
+- theme and performance tags.
 
-## 5. 怪物
+Dungeon Architect SnapGridFlow uses the run-derived floor seed, Flow Graph and Module Database to compose deterministic floors from these modules. Project code may map DA markers into ORK and persist the run state, but must not implement a parallel room-graph builder.
 
-D2MonsterImporter 将数据映射为：
+## 6. Characters and equipment
 
-```text
-MonStats/Skill data
-  → ORK Combatant data
+Modular Fantasy Hero Characters supplies the common skeleton and modular parts. Project-owned `CharacterVisualProfile` bindings define:
 
-DCC modes/directions
-  → Unity Sprite/AnimationClip
+- seven-class body/head/hair baseline;
+- armor slot to mesh-part mapping;
+- right/left hand weapon and shield anchors;
+- Animator Controller and combat animation events;
+- VFX sockets and class silhouette rules;
+- mobile LOD/material budget.
 
-Monster archetype
-  → Prefab + Battle AI binding
-```
+ORK/D2 Runtime owns skills, equipment and numeric state. Unity presentation bindings react to that state without becoming gameplay authority.
 
-高辨识度行为以项目组件表达，例如 Fallen Coward、Shaman Raise、Corpse Explosion、Teleport Boss、Spawner 与 Stationary Caster。
+## 7. Content compilation
 
-## 6. 玩家角色
+Editor importers generate ORK Class/Ability/Ability Tree/Equipment/Combatant definitions, D2 catalogs, Cube Recipe IR, RiftTheme data and visual bindings. Stable IDs come from normalized source keys, not from asset discovery order.
 
-首发角色采用每职业预烘焙基础外观：
+## 8. Validation
 
-- stance；
-- walk/run；
-- attack；
-- cast；
-- hit；
-- block；
-- death；
-- weapon/shield presentation layers。
+Every package/content update runs:
 
-职业技能、装备和数值由 ORK/D2 Runtime 管理，视觉层由 Unity Animator 管理。
+1. source package SHA-256 verification;
+2. duplicate GUID and merge-order report;
+3. missing Prefab/Material/Shader reference validator;
+4. ORK/D2 catalog coverage validator;
+5. representative scene visual smoke;
+6. Android frame-time, memory and draw-call baseline;
+7. license-payload Git ignore check.
 
-## 7. 内容编译
+## 9. Delivery rhythm
 
-Editor Importer 生成：
-
-- ORK Class；
-- ORK Ability；
-- ORK Ability Tree；
-- ORK Equipment/Item definitions；
-- ORK Combatant definitions；
-- D2 Stat Catalog；
-- D2 Cube Recipe IR；
-- RiftTheme；
-- Monster/Guardian pools。
-
-## 8. 确定性
-
-`conversion-manifest.json` 记录：
-
-```text
-source_install_fingerprint
-source_file_hashes
-compiler_version
-catalog_revision
-output_file_hashes
-warnings
-coverage
-```
-
-相同输入、编译器版本与配置产生稳定 Catalog ID、资源名和 Hash。
-
-## 9. 开发素材节奏
-
-- G1：Unity/ORK placeholder；
-- G2：Unity placeholder Rift Theme；
-- G3：一个 D2 Tileset、一个 RoomPrefab、Fallen、Sorceress、一个技能 FX、一个物品图标；
-- G4+：按 Theme 与 Monster Family 批量转换。
+- G1: Unity/ORK/Synty import and one deterministic 3D baseline scene;
+- G2: POLYGON camp plus generated 3D Rift floor;
+- G3: Kingdom camp, Dungeon Realms room, Sorceress modular visual, one monster, one combat VFX and one item icon;
+- G4+: expand themes, monsters, class visuals and VFX under Android budgets.

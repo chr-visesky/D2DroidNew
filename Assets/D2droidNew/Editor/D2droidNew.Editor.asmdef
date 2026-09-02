@@ -1,0 +1,32 @@
+{
+  "name": "D2droidNew.Editor",
+  "rootNamespace": "D2droidNew.Editor",
+  "references": [
+    "D2droidNew.Runtime",
+    "DungeonArchitect.Core",
+    "DungeonArchitect.Builders",
+    "DungeonArchitect.Modules.Graph",
+    "DungeonArchitect.Modules.Flow",
+    "DungeonArchitect.Modules.Flow.Implementations",
+    "DungeonArchitect.Modules.UI",
+    "DungeonArchitect.Editor",
+    "Unity.AI.Navigation",
+    "Unity.Cinemachine",
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Universal.Editor",
+    "Unity.ugui"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

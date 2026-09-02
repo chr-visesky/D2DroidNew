@@ -1,0 +1,7 @@
+{
+  "name": "OpenDiablo2/OpenDiablo2",
+  "repository": "https://github.com/OpenDiablo2/OpenDiablo2.git",
+  "commit": "7f92c571bf04057a7fbdfb5d25a486f7d775e3c3",
+  "status": "archived",
+  "role": "Reference-only source for modern-engine organization of skill trees, inventory, equipment, projectiles, entities and D2 data loading; never a runtime authority"
+}

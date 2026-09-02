@@ -1,15 +1,16 @@
 # Delivery gates
 
-## G0 — Freeze v0.2
+## G0 — Freeze v0.4
 
-- Unity + ORK3 + Codex/MCP + libd2-item 架构进入 Authority；
+- Unity + ORK3 + Codex/MCP + evidence-gated D2 Native Rules Kernel 进入 Authority；
 - 产品范围、Rift、Item/BD、Asset、AI Workflow 文档一致；
-- ADR-0007 记录 Runtime Stack 变更。
+- ADR-0007 记录 Runtime Stack，ADR-0008 记录 Synty POLYGON 3D 表现，ADR-0010 记录 Native Rule ownership 与证据门。
 
 ## G1 — Unity / ORK / AI bootstrap
 
 - Unity 6 LTS 项目建立；
 - ORK Framework 3 package 导入并记录版本与 SHA-256；
+- 首批 Synty package 导入并记录版本、SHA-256 与合并顺序；
 - Unity AI Gateway/MCP 与 Codex 连通；
 - Codex 可以查询 Scene、创建 GameObject、读取 Console；
 - Batchmode compile 通过；
@@ -17,7 +18,41 @@
 - Android arm64 空壳 Build 通过；
 - libd2 Native Plugin 工程目录建立。
 
-## G2 — Rift loop with placeholder assets
+## G1.5 — Native feasibility
+
+### P1 — Windows host boundary
+
+- Zig 0.16.0 固定在项目本地工具目录并校验官方 SHA-256；
+- `third_party/libd2` HEAD 与 lock commit 一致；
+- libd2 item upstream tests 通过；
+- Windows x64 `d2item.dll` 以 ReleaseFast 构建；
+- Managed host 真实加载 DLL、读取 ABI 2；
+- managed/native `D2ItemDrop` 均验证 52-byte layout；
+- Build/Combat/Attack 三类 POD contract 分离。
+
+### P2 — Unity Editor boundary
+
+- Windows PluginImporter 平台设置正确；
+- Unity EditMode 真实加载 DLL 并读取 ABI；
+- Native 缺失/ABI mismatch 产生可诊断错误；
+- C# compile 与既有 EditMode suite 通过。
+
+### P3 — Android boundary
+
+- Android arm64 Native Plugin 构建；
+- IL2CPP P/Invoke 绑定；
+- APK/AAB 打包包含正确 `.so`；
+- Android runtime probe 通过。
+
+### P4 — Thin rules Golden
+
+- 一个真实物品物化 Stat Atom；
+- 一个 Fireball 计算；
+- 一次攻击结算；
+- Windows/Android 固定输入输出一致；
+- 保存重放包含 ruleset/catalog/source/RNG 修订。
+
+## G2 — Rift loop with Synty baseline
 
 - 秘境营地与方尖碑；
 - 普通秘境启动；
@@ -26,20 +61,22 @@
 - ORK Combatant 怪物；
 - 进度条与 Guardian；
 - Reward Cache；
+- Reward Cache 真实调用 `libd2-item`，保存掉落身份并以稳定 GUID 进入 ORK Inventory；
+- 重复开箱、场景返回和保存恢复不重复发放；
 - RiftRunState 保存与恢复；
 - PlayMode smoke 通过。
 
-## G3 — D2 asset vertical slice
+## G3 — POLYGON visual vertical slice
 
-- 一个 D2 DT1 主题转 Unity Tile；
-- 一个 DS1/Preset 转 RoomPrefab；
-- Fallen Prefab + AnimationClip；
-- Sorceress 基础外观；
+- Fantasy Kingdom 秘境营地；
+- Dungeon Realms 3D RoomPrefab 主题；
+- 一个怪物 Prefab + Animator；
+- Modular Fantasy Hero Sorceress 基础外观与换装；
 - Fireball/Lightning/Nova 中至少一个技能表现；
 - 一个 D2 物品图标；
 - Android visual smoke 通过。
 
-## G4 — libd2-item Unity bridge
+## G4 — Item ABI v3 and Unity lifecycle bridge
 
 - Windows Native Plugin；
 - Android arm64 Native Plugin；
@@ -69,9 +106,10 @@
 - Cube 首批 Operation Family；
 - 装备实例变换与保存恢复。
 
-## G7 — Core build combat semantics
+## G7 — Native core build and combat semantics
 
 - D2StatCoverageValidator 全覆盖；
+- 对应 Native capability 达到 `GOLDEN_VERIFIED`；
 - IAS/FCR/FHR/FBR；
 - AR/Defense/Block；
 - Resist/Pierce/Max Resist/Absorb/DR；

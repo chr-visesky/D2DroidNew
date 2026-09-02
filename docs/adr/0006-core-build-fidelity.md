@@ -2,11 +2,13 @@
 
 - Status: Accepted
 - Date: 2026-08-31
-- Affects: F-013
+- Affects: F-017
+
+Amended by ADR-0007, ADR-0008 and ADR-0010 for the Unity/ORK/Native implementation line.
 
 ## Decision
 
-装备、技能与核心战斗属性必须形成真实、可验证的 BD 差异；允许调整 FLARE 动画 breakpoint、怪物 AI、数值曲线和移动端手感。不要求 1.14d 全局 RNG、逐帧 active frame 和所有特殊函数完全一致。
+装备、技能与核心战斗属性必须形成真实、可验证的 BD 差异；允许调整 Unity 动画节奏、怪物 AI、数值曲线和移动端手感。不要求逐帧复制 1.14d 表现层，但任何宣称为 D2 机制的规则都必须通过 ADR-0010 的能力证据门。
 
 ## Consequences
 

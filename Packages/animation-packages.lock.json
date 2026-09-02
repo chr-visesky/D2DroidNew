@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "importPolicy": "Import the code-free Mage combat animation package. Keep controller-heavy demo packages catalog-only; extract approved clips from them only after Unity compile is available.",
+  "packages": [
+    {
+      "id": "mage-animation-pack",
+      "version": "1.0",
+      "file": "local_assets/packages/animation/mage-animation-pack/Mage Animation Pack [1.0].unitypackage",
+      "sha256": "a4478eae7558b0ce14b121b1da220bc958deaaba8ea96bc15262b79cb7abc514",
+      "records": 1275,
+      "codeFiles": 0,
+      "role": "mage-combat",
+      "status": "active-import"
+    },
+    {
+      "id": "rpg-character-mecanim-animation-pack",
+      "version": "7.2.2",
+      "file": "local_assets/packages/animation/explosive-llc/RPG Character Mecanim Animation Pack v7.2.2.unitypackage",
+      "sha256": "17e8d799a3939fa17ffd311d599c8aa3ef940ec048b6f3ff004157a4c78d5ee9",
+      "records": 1600,
+      "codeFiles": 124,
+      "status": "catalog-only-controller-conflict"
+    },
+    {
+      "id": "mage-warrior-mecanim-animation-pack",
+      "version": "2.4.1",
+      "file": "local_assets/packages/animation/explosive-llc/Mage Warrior Mecanim Animation Pack 2.4.1.unitypackage",
+      "sha256": "896f415e0a50d66926af30b173d941412509c56a7a964b720d10e0294d31d5b8",
+      "records": 175,
+      "codeFiles": 31,
+      "status": "catalog-only-controller-conflict"
+    }
+  ]
+}

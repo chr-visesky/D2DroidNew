@@ -2,7 +2,7 @@
 
 ## 1. 产品一句话
 
-Android 离线单机 2D ARPG：以 D2 七职业、技能、装备与 BD 深度为核心，以普通秘境和大秘境形成长期成长与挑战循环。
+Android 离线单机俯视角 3D ARPG：以 D2 七职业、技能、装备与 BD 深度为核心，以普通秘境和大秘境形成长期成长与挑战循环。
 
 ## 2. 核心体验
 
@@ -72,7 +72,7 @@ D2droidNew 采用 **Core Build Fidelity**：
 - 左摇杆移动；
 - 4~6 个技能按钮；
 - 交互/拾取入口；
-- Unity URP 2D 光照与特效；
-- D2 风格 Sprite、Tile、UI 与音频主题；
-- 每职业预烘焙基础外观；
+- Unity URP 3D 灯光、阴影、后处理与高质量卡通 VFX；
+- Synty POLYGON Fantasy 世界、角色和装备，保留 D2 风格 UI、图标与音频主题；
+- Modular Fantasy Hero 七职业基础外观与装备换装；
 - 移动端单格库存布局。
